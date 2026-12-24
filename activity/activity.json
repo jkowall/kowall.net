@@ -1,32 +1,32 @@
 {
-  "jaeger": [
-    {
-      "year": 2022,
-      "reviewed": 1,
-      "wrote": 4
-    },
-    {
-      "year": 2023,
-      "reviewed": 15,
-      "wrote": 11
-    },
-    {
-      "year": 2024,
-      "reviewed": 37,
-      "wrote": 30
-    },
-    {
-      "year": 2025,
-      "reviewed": 43,
-      "wrote": 26
-    },
-    {
-      "year": 2026,
-      "reviewed": 292,
-      "wrote": 289
-    }
-  ],
-  "opensearch": {
-    "discussed": 42
+ "jaeger": [
+  {
+   "year": 2022,
+   "reviewed": 1,
+   "wrote": 4
+  },
+  {
+   "year": 2023,
+   "reviewed": 15,
+   "wrote": 11
+  },
+  {
+   "year": 2024,
+   "reviewed": 37,
+   "wrote": 30
+  },
+  {
+   "year": 2025,
+   "reviewed": 43,
+   "wrote": 26
+  },
+  {
+   "year": 2026,
+   "reviewed": 292,
+   "wrote": 290
   }
+ ],
+ "opensearch": {
+  "discussed": 42
+ }
 }
