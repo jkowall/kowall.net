@@ -83,7 +83,7 @@ test("sends the security headers, for this host only", async ({ request }) => {
 
 test.describe("download size", () => {
   test.skip(({ browserName }) => browserName !== "chromium", "The same files go to every browser.");
-  // The goal before the launch is a first screen under 1 MB.
+  // The goal is a first screen under 1 MB. It was 1.08 MB on a desktop and 1.27 MB on a phone at the launch.
   for (const [name, size, most] of [
     ["a phone", PHONE, 1500],
     ["a desktop", DESKTOP, 1500],
