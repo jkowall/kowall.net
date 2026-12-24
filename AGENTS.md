@@ -36,8 +36,8 @@ The sections, in order: `#home` (reef), `#diving` (with `#conditions`, the water
 | `activity/`, `talks/` | Data, and the code that turns it into HTML when the site is built |
 
 - **Career.** The tanks are one picture with eight cylinders. `data-x` on each `.job` is the center of its cylinder, in percent of the picture's width. If the window has room for the longest job, the scene is pinned and each job takes its turn. Otherwise, the tanks stick to the top and the jobs scroll underneath, so no text is ever cut off.
-- **Octopus.** It has to line up with the red sponge in `reef.jpg`. If the reef is rendered again, it needs a new `octopus.webp`. The "?" in the corner of the reef says where to look.
-- **Photos.** They are WebP files without any hidden data, which `npm run check` enforces. A gallery photo is 1600 px wide, with a 1000 px copy named `-1000` for small screens. A globe photo is 960 by 640. A before or after picture is 960 by 960, with a 164 px button picture named `-s`. Every photo needs alt text that says what it shows.
+- **Octopus.** It has to line up with the red sponge in `reef.webp`. If the reef is rendered again, it needs a new `octopus.webp`. The "?" in the corner of the reef says where to look.
+- **Photos.** They are WebP files without any hidden data, which `npm run check` enforces. A gallery photo is 1600 px wide, with a 1000 px copy named `-1000` for small screens. On phones, `sizes` says 76vw, a little less than the real width, so a sharp screen takes the small copy too. A globe photo is 960 by 640. A before or after picture is 960 by 960, with a 164 px button picture named `-s`. Every photo needs alt text that says what it shows.
 - **Bailout.** A missing page can be at any depth, so every address in `src/404.html` starts with `/`.
 
 ## Technical rules

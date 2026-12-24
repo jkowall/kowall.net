@@ -44,6 +44,22 @@ test("the scenes run with motion on", async ({ page }) => {
   expect(await page.context().cookies(), "cookies").toEqual([]);
 });
 
+test("late frames on a slow device break nothing", async ({ page }) => {
+  // A busy browser hands a frame the time it should have started, which can be before the scene last woke up.
+  await page.addInitScript(() => {
+    const next = requestAnimationFrame.bind(window);
+    window.requestAnimationFrame = (draw) => next((now) => draw(now - 700));
+  });
+  const problems = await visit(page);
+  for (const section of ["#source", "#apps"]) {
+    const turning = page.locator(`${section} .turn`).first();
+    await turning.scrollIntoViewIfNeeded();
+    await expect(turning.locator("canvas")).toBeVisible();
+    await page.waitForTimeout(500);
+  }
+  expect(problems).toEqual([]);
+});
+
 test("the menu works on a phone, and closes when a section is picked", async ({ page }) => {
   await page.setViewportSize(PHONE);
   await visit(page);
