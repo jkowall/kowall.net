@@ -42,7 +42,7 @@ The sections, in order: `#home` (reef), `#diving` (with `#conditions`, the water
 
 ## Technical rules
 
-- Nothing on the page may ask another site for anything. The content security policy in `public/_headers` blocks it. `build.mjs` fills in the hash of the inline script.
+- Nothing on the page may ask another site for anything, except the script that Cloudflare adds to kowall.net to count visitors. The content security policy in `public/_headers` blocks everything else. `build.mjs` fills in the hash of the inline script.
 - Never add `includeSubDomains` or `preload` to the HSTS header. Other kowall.net names don't belong to this site.
 - A deploy takes over every domain that `wrangler.jsonc` lists, so list only kowall.net and www. A redirect rule in Cloudflare, "Website: www and http go to https://kowall.net", sends www there. Other kowall.net names belong to other projects.
 - `src/rig.js` is generated from jkowall/Barefoot-Choptima by `scripts/rig.mjs`. Change the model there.
