@@ -1,5 +1,5 @@
 // Objects rendered from 17 angles, five degrees apart. The page slides each frame along its measured motion, so they turn without steps or ghosts.
-import { program, ease, calm, pointer } from "./plate.js";
+import { program, ease, since, calm, pointer } from "./plate.js";
 const FRAMES = 17,
   MIDDLE = 8;
 let shared;
@@ -100,7 +100,7 @@ export async function turn(el) {
   }
   function draw(now) {
     raf = 0;
-    const dt = Math.min(0.05, (now - last) / 1000);
+    const dt = since(now, last);
     last = now;
     if (held === null) drag = ease(drag, 0, dt, inside ? 0.3 : 0.9);
     const sway = calm.matches ? 0 : Math.sin((now / 1000) * 0.42 + phase) * 5.2 * (inside || held !== null ? 0.25 : 1);

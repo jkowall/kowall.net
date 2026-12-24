@@ -148,7 +148,7 @@ export function run(element, canvas, draw, scale = 1.5) {
   };
   const step = (now) => {
     raf = 0;
-    const dt = Math.min(0.05, (now - last) / 1000 || 0);
+    const dt = since(now, last);
     last = now;
     if (!calm.matches) time += dt;
     if (canvas.width && canvas.clientWidth) draw(time, dt);
@@ -234,4 +234,6 @@ export function pointer(element, target = element) {
   target.addEventListener("pointerdown", move);
   return at;
 }
+/** Seconds since the last frame. On a busy page a frame can carry a time from before the last one, so never less than zero. */
+export const since = (now, last) => Math.max(0, Math.min(0.05, (now - last) / 1000 || 0));
 export const ease = (from, to, dt, speed = 6) => from + (to - from) * (1 - Math.exp(-dt * speed));
