@@ -1,0 +1,46 @@
+name: Links
+
+# Opens every outside link once a week. If any are dead, it opens an issue, or adds to the one that is already open.
+on:
+  schedule:
+    - cron: "41 9 * * 1" # Mondays, early morning in Florida.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency: links
+
+jobs:
+  links:
+    name: Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - id: links
+        run: node scripts/links.mjs dead-links.md
+        continue-on-error: true
+      - name: Report the dead links
+        if: steps.links.outcome == 'failure' && hashFiles('dead-links.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITLE: Dead links on the site
+        run: |
+          open=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body-file dead-links.md
+          else
+            gh issue create --title "$TITLE" --body-file dead-links.md
+          fi
+      - name: Fail if the check itself broke
+        if: steps.links.outcome == 'failure' && hashFiles('dead-links.md') == ''
+        run: exit 1

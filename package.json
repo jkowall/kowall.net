@@ -1,0 +1,28 @@
+{
+  "name": "kowall.net",
+  "private": true,
+  "description": "Jonah Kowall's personal website",
+  "license": "Apache-2.0",
+  "homepage": "https://kowall.net/",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "npm run build && wrangler dev",
+    "check": "npm run build && node scripts/check.mjs && node --test \"tests/unit/*.test.mjs\"",
+    "check:deploy": "wrangler deploy --dry-run",
+    "check:links": "node scripts/links.mjs",
+    "test": "playwright test --project=chromium"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "1.66.1",
+    "esbuild": "^0.28.2",
+    "wrangler": "^4.177.0"
+  }
+}

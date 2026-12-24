@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bailout: page not found | Jonah Kowall</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#04222f">
+<!-- A missing page can be at any depth, so every address here starts at the root. -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<style>
+.bail{height:100svh;background:#032a45}
+.bail::before{content:"";position:absolute;inset:0 auto 0 0;width:max(62%,760px);z-index:1;background:radial-gradient(ellipse 84% 68% at 20% 54%,#021b30bf 26%,#021b3000);pointer-events:none}
+.bail .words{top:50%;translate:0 -42%;z-index:2}
+.bail .words p{max-width:40ch}
+.bail .go{display:inline-flex;align-items:center;text-decoration:none}
+.bail .role{color:#ffb086}.bail .words .links{max-width:none;margin-top:22px;gap:4px 22px;font-size:16px}.bail .links a{padding-block:6px}
+@media(max-width:860px) and (min-height:521px){
+.bail .still{inset:auto 0 0;height:125%;object-position:72% 50%}.bail .links{display:none}
+.bail::before{inset:40% 0 0;width:auto;background:linear-gradient(#021b3000,#021b30d9 44%,#021b30)}
+.bail .words{top:auto;bottom:max(5svh,26px);translate:none}
+}
+@media(max-height:520px) and (max-width:1000px){
+.bail::before{width:80%;background:linear-gradient(90deg,#021b30d9 30%,#021b3000)}
+.bail .words{bottom:16px;max-width:52%}.bail h1{font-size:44px}.bail .words p{font-size:15px;margin-top:8px}.bail .tools{margin-top:12px}.bail .links{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top"><a class="me" href="/">Jonah Kowall</a></header>
+<main>
+<section class="scene bail">
+  <img class="still" src="/img/bailout.jpg" alt="A rebreather diver heading for the sunlit surface, with a column of bubbles rising from the mouthpiece." fetchpriority="high">
+  <canvas aria-hidden="true"></canvas>
+  <div class="words">
+    <h1>Bailout</h1>
+    <p class="role">Error 404. There is no page at this address.</p>
+    <p>On a rebreather, bailing out means you stop trusting the loop, switch to open circuit, and head up. It's the only time you'll see bubbles on this site.</p>
+    <div class="tools"><a class="act go" href="/">Go to the home page</a></div>
+    <p class="links"><a href="/#diving">Diving</a><a href="/#career">Career</a><a href="/#source">Open source</a><a href="/#apps">Apps</a><a href="/#contact">Contact</a></p>
+  </div>
+</section>
+</main>
+<script type="module" src="/bailout.js"></script>
+</body>
+</html>

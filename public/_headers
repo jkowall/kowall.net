@@ -1,0 +1,18 @@
+# Sent with every file in dist/. The Worker sets its own headers for /conditions.json.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self' <script-hashes>; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
+  # For this host only. Never add includeSubDomains or preload: other kowall.net names don't belong to this site.
+  Strict-Transport-Security: max-age=31536000
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/img/*
+  Cache-Control: public, max-age=86400
+
+# Search engines should list kowall.net, not the copies that Cloudflare makes for previews.
+https://:version.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex

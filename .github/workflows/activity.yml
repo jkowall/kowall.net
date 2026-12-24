@@ -1,0 +1,33 @@
+name: Jaeger counts
+
+# Counts merged Jaeger pull requests by year, and commits the new numbers. Cloudflare then builds the site from that commit.
+on:
+  schedule:
+    - cron: "23 9 * * 1" # Mondays, early morning in Florida.
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: activity
+
+jobs:
+  refresh:
+    name: Refresh
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+      - run: node activity/update.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit the new numbers
+        run: |
+          git diff --quiet -- activity/activity.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh the Jaeger counts" -- activity/activity.json
+          git push

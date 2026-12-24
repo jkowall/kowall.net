@@ -1,0 +1,93 @@
+{
+  "source": "Jonah's Garmin dive log. Totals only: no dates or positions of single dives belong here.",
+  "region": "Florida",
+  "since": "October 2020",
+  "through": "December 2026",
+  "dives": 421,
+  "days": 205,
+  "rebreather": 104,
+  "hours": 374,
+  "byYear": { "2020": 19, "2021": 80, "2022": 58, "2023": 64, "2024": 80, "2025": 68, "2026": 52 },
+  "areas": [
+    {
+      "area": "Hobe Sound",
+      "dives": 2,
+      "days": 1,
+      "rebreather": 0,
+      "hours": 2,
+      "byYear": { "2024": 2 }
+    },
+    {
+      "area": "Jupiter",
+      "dives": 63,
+      "days": 34,
+      "rebreather": 2,
+      "hours": 56,
+      "byYear": { "2020": 3, "2021": 16, "2022": 13, "2023": 11, "2024": 18, "2025": 1, "2026": 1 }
+    },
+    {
+      "area": "Palm Beach",
+      "dives": 104,
+      "days": 56,
+      "rebreather": 21,
+      "hours": 100,
+      "byYear": { "2020": 3, "2021": 15, "2022": 18, "2023": 23, "2024": 21, "2025": 13, "2026": 11 }
+    },
+    {
+      "area": "Boynton Beach",
+      "dives": 66,
+      "days": 36,
+      "rebreather": 15,
+      "hours": 63,
+      "byYear": { "2020": 2, "2021": 8, "2022": 7, "2023": 10, "2024": 17, "2025": 6, "2026": 16 }
+    },
+    {
+      "area": "Deerfield Beach and Boca Raton",
+      "dives": 37,
+      "days": 25,
+      "rebreather": 18,
+      "hours": 32,
+      "byYear": { "2021": 2, "2022": 3, "2023": 6, "2024": 5, "2025": 17, "2026": 4 }
+    },
+    {
+      "area": "Fort Lauderdale and Pompano Beach",
+      "dives": 86,
+      "days": 50,
+      "rebreather": 35,
+      "hours": 79,
+      "byYear": { "2021": 20, "2022": 11, "2023": 7, "2024": 10, "2025": 25, "2026": 13 }
+    },
+    {
+      "area": "Miami",
+      "dives": 37,
+      "days": 16,
+      "rebreather": 0,
+      "hours": 23,
+      "byYear": { "2020": 8, "2021": 13, "2022": 4, "2023": 5, "2024": 7 }
+    },
+    {
+      "area": "Key Largo",
+      "dives": 10,
+      "days": 5,
+      "rebreather": 0,
+      "hours": 6,
+      "byYear": { "2020": 2, "2021": 6, "2023": 2 }
+    },
+    {
+      "area": "Islamorada",
+      "dives": 3,
+      "days": 2,
+      "rebreather": 0,
+      "hours": 2,
+      "byYear": { "2020": 1, "2022": 2 }
+    },
+    {
+      "area": "Area not recorded",
+      "dives": 13,
+      "days": 12,
+      "rebreather": 13,
+      "hours": 12,
+      "byYear": { "2025": 6, "2026": 7 }
+    }
+  ]
+}

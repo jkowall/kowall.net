@@ -1,0 +1,1118 @@
+[
+  {
+    "name": "Brisbane",
+    "country": "Australia",
+    "lat": -27.38,
+    "lon": 153.12,
+    "text": "Moreton Bay, just off the city, is the only place in Australia where dugongs gather in herds.",
+    "url": "https://en.wikipedia.org/wiki/Moreton_Bay",
+    "label": "About Moreton Bay"
+  },
+  {
+    "name": "Gold Coast",
+    "country": "Australia",
+    "lat": -28.03,
+    "lon": 153.43,
+    "text": "I had coffee by the beach at 6:30 in the morning before the Gartner Symposium in October 2016.",
+    "url": "https://www.instagram.com/jkowall/p/BL6zXEZgeSP/",
+    "label": "My post"
+  },
+  {
+    "name": "Melbourne",
+    "country": "Australia",
+    "lat": -37.67,
+    "lon": 144.84,
+    "text": "I drove the Great Ocean Road out to the Twelve Apostles in August 2016, and it is worth the trip.",
+    "url": "https://www.instagram.com/jkowall/p/BJHaHRpBcp0/",
+    "label": "My post",
+    "photo": "s-twelve-apostles",
+    "alt": "Limestone stacks standing in the surf off a high cliff."
+  },
+  {
+    "name": "Sydney",
+    "country": "Australia",
+    "lat": -33.95,
+    "lon": 151.18,
+    "text": "Shelly Beach in Manly is a no-take marine reserve and an easy shore dive, about 12 meters at the deepest.",
+    "url": "https://en.wikipedia.org/wiki/Shelly_Beach_(Manly)",
+    "label": "About Shelly Beach"
+  },
+  {
+    "name": "Vienna",
+    "country": "Austria",
+    "lat": 48.11,
+    "lon": 16.57,
+    "text": "The city aquarium, with more than 10,000 animals, is inside a concrete flak tower from World War II.",
+    "url": "https://en.wikipedia.org/wiki/Haus_des_Meeres",
+    "label": "About the aquarium"
+  },
+  {
+    "name": "Antwerp",
+    "country": "Belgium",
+    "lat": 51.217,
+    "lon": 4.42,
+    "text": "I went out from 3 to 6 in the morning in November 2025, at a club under the train tracks, to finally hear Calibre play.",
+    "url": "https://www.instagram.com/jkowall/p/DRZoPGMjLcl/",
+    "label": "My post"
+  },
+  {
+    "name": "Blue Hole",
+    "country": "Belize",
+    "lat": 17.316,
+    "lon": -87.535,
+    "text": "I dove the Blue Hole in March 2019. It is 318 meters across and 124 meters deep.",
+    "url": "https://www.instagram.com/jkowall/p/BvfG5kRgb97/",
+    "label": "My post",
+    "dive": 1,
+    "photo": "s-belize-blue",
+    "alt": "Scuba tanks standing at the back of a dive boat, with open sea behind."
+  },
+  {
+    "name": "St. George's Caye",
+    "country": "Belize",
+    "lat": 17.555,
+    "lon": -88.075,
+    "text": "I had flat, calm mornings here in January 2021, which is what you want before a day of diving.",
+    "url": "https://www.instagram.com/jkowall/p/CJvpZSNLmLJ/",
+    "label": "My post",
+    "dive": 1,
+    "photo": "s-st-georges-caye",
+    "alt": "A wooden dock over flat, clear water in the early morning."
+  },
+  {
+    "name": "Chobe",
+    "country": "Botswana",
+    "lat": -18.2,
+    "lon": 24.6,
+    "text": "The park has around 50,000 elephants, and it has very good baobab trees too.",
+    "url": "https://www.instagram.com/jkowall/p/CdBvfDOK62x/",
+    "label": "My post",
+    "photo": "s-chobe",
+    "alt": "A wide baobab tree against a blue sky."
+  },
+  {
+    "name": "Okavango Delta",
+    "country": "Botswana",
+    "lat": -19.5,
+    "lon": 23.4,
+    "text": "We watched a lion take down an impala here in April 2022.",
+    "url": "https://www.instagram.com/jkowall/p/Cc0Iy-3KDCy/",
+    "label": "My post"
+  },
+  {
+    "name": "Sao Paulo",
+    "country": "Brazil",
+    "lat": -23.43,
+    "lon": -46.47,
+    "text": "I came for work in September 2015 and got a good sunset over the city from the hotel.",
+    "url": "https://www.instagram.com/jkowall/p/7_MlT4AHyZ/",
+    "label": "My post"
+  },
+  {
+    "name": "Calgary",
+    "country": "Canada",
+    "lat": 51.12,
+    "lon": -114.01,
+    "text": "Lake Minnewanka, west of the city in Banff, has a village at the bottom. It was flooded for a dam in 1941, and people dive it.",
+    "url": "https://en.wikipedia.org/wiki/Lake_Minnewanka",
+    "label": "About the lake"
+  },
+  {
+    "name": "Emerald Lake",
+    "country": "Canada",
+    "lat": 51.443,
+    "lon": -116.531,
+    "text": "We stayed in a cabin on the lake in June 2017 with no wifi and no cell service, and it was pretty awesome.",
+    "url": "https://www.instagram.com/jkowall/p/BVgNqxkFN9q/",
+    "label": "My post",
+    "photo": "s-emerald-lake",
+    "alt": "A green mountain lake seen from the porch of a wooden cabin."
+  },
+  {
+    "name": "Toronto",
+    "country": "Canada",
+    "lat": 43.68,
+    "lon": -79.63,
+    "text": "The wreck diving is northwest of the city at Tobermory, in Fathom Five National Marine Park.",
+    "url": "https://en.wikipedia.org/wiki/Fathom_Five_National_Marine_Park",
+    "label": "About the park"
+  },
+  {
+    "name": "Vancouver",
+    "country": "Canada",
+    "lat": 49.19,
+    "lon": -123.18,
+    "text": "Howe Sound, just north of the city, has glass sponge reefs, which scientists once thought had died out in the time of the dinosaurs.",
+    "url": "https://en.wikipedia.org/wiki/Sponge_reef",
+    "label": "About the reefs"
+  },
+  {
+    "name": "Cayman Brac",
+    "country": "Cayman Islands",
+    "lat": 19.69,
+    "lon": -79.88,
+    "text": "The Captain Keith Tibbetts is a Soviet frigate built for Cuba, and it was sunk here in 1996 for divers.",
+    "url": "https://en.wikipedia.org/wiki/Cayman_Brac",
+    "label": "About the island",
+    "dive": 1
+  },
+  {
+    "name": "Cali",
+    "country": "Colombia",
+    "lat": 3.54,
+    "lon": -76.38,
+    "text": "This is where the trip to Malpelo started for me in April 2025.",
+    "url": "https://www.instagram.com/jkowall/p/DIe0H8auI0f/",
+    "label": "My post"
+  },
+  {
+    "name": "Malpelo",
+    "country": "Colombia",
+    "lat": 4.0,
+    "lon": -81.61,
+    "text": "It took 30 long, choppy hours by boat. My favorite part was a group of eagle rays in a cave with amazing light.",
+    "url": "https://www.youtube.com/watch?v=09HnZRCZfnU",
+    "label": "My eagle ray video",
+    "dive": 1,
+    "photo": "malpelo",
+    "alt": "A spotted eagle ray gliding through deep blue water."
+  },
+  {
+    "name": "Cocos Island",
+    "country": "Costa Rica",
+    "lat": 5.53,
+    "lon": -87.06,
+    "text": "I went in 2022. It is about 550 kilometers offshore, nobody lives there except the park rangers, and divers go for the hammerheads.",
+    "url": "https://en.wikipedia.org/wiki/Cocos_Island",
+    "label": "About the island",
+    "dive": 1
+  },
+  {
+    "name": "Pilsen",
+    "country": "Czechia",
+    "lat": 49.747,
+    "lon": 13.378,
+    "text": "I went to the Pilsner Urquell brewery for lunch and a beer in April 2016, since this is where pilsner comes from.",
+    "url": "https://www.instagram.com/jkowall/p/BEnnlIcAH8m/",
+    "label": "My post"
+  },
+  {
+    "name": "Dominica",
+    "country": "Dominica",
+    "lat": 15.55,
+    "lon": -61.3,
+    "text": "About 200 sperm whales live off the island all year, and Scotts Head is the edge of an old volcanic crater you can dive.",
+    "url": "https://dan.org/alert-diver/article/dominica/",
+    "label": "Diving in Dominica",
+    "dive": 1,
+    "photo": "s-dominica",
+    "alt": "A garden and a small pool above the sea in Dominica."
+  },
+  {
+    "name": "Galapagos",
+    "country": "Ecuador",
+    "lat": -0.45,
+    "lon": -90.27,
+    "text": "I finally made it here in November 2018. Darwin Island, at the north end, gets no visitors except divers.",
+    "url": "https://www.instagram.com/jkowall/p/Bp74ag0nEkv/",
+    "label": "My post",
+    "dive": 1
+  },
+  {
+    "name": "Guayaquil",
+    "country": "Ecuador",
+    "lat": -2.16,
+    "lon": -79.88,
+    "text": "I stopped here on the way to the Galapagos in 2018 and again on the way home.",
+    "url": "https://www.instagram.com/jkowall/p/Bp74ag0nEkv/",
+    "label": "My Galapagos post"
+  },
+  {
+    "name": "Giza",
+    "country": "Egypt",
+    "lat": 29.979,
+    "lon": 31.134,
+    "text": "We started at the pyramids on our first morning around Cairo in September 2021.",
+    "url": "https://www.instagram.com/jkowall/p/CTzEB48PnDq/",
+    "label": "My post",
+    "photo": "s-pyramid",
+    "alt": "The Great Pyramid with the sun just above it."
+  },
+  {
+    "name": "Tallinn",
+    "country": "Estonia",
+    "lat": 59.41,
+    "lon": 24.83,
+    "text": "West of the city, at Rummu, there is a flooded quarry with the ruins of a prison in it, and you can dive it.",
+    "url": "https://visitestonia.com/en/diving-in-rummu-quarrys-underwater-prison",
+    "label": "Diving at Rummu"
+  },
+  {
+    "name": "Helsinki",
+    "country": "Finland",
+    "lat": 60.32,
+    "lon": 24.96,
+    "text": "In February 2023 I finally found a hotel with a USB-C port on every outlet. Leave it to the Finns.",
+    "url": "https://www.instagram.com/jkowall/p/CpIWZQWN-U9/",
+    "label": "My post"
+  },
+  {
+    "name": "Paris",
+    "country": "France",
+    "lat": 49.01,
+    "lon": 2.55,
+    "text": "I spoke at KubeCon here in March 2024.",
+    "url": "https://kccnceu2024.sched.com/event/1YhfT",
+    "label": "My talk",
+    "photo": "s-paris",
+    "alt": "The Eiffel Tower over Paris rooftops."
+  },
+  {
+    "name": "Berlin",
+    "country": "Germany",
+    "lat": 52.36,
+    "lon": 13.5,
+    "text": "The AquaDom, a hotel lobby aquarium 25 meters tall, burst here one morning in December 2022 and let go of a million liters of water.",
+    "url": "https://en.wikipedia.org/wiki/AquaDom",
+    "label": "About the AquaDom"
+  },
+  {
+    "name": "Dresden",
+    "country": "Germany",
+    "lat": 51.05,
+    "lon": 13.74,
+    "text": "I went for the Christmas markets in November 2025, and the medieval one was pretty cool.",
+    "url": "https://www.instagram.com/jkowall/p/DRp5enFjjIN/",
+    "label": "My post",
+    "photo": "s-dresden",
+    "alt": "The Frauenkirche in Dresden lit blue at night."
+  },
+  {
+    "name": "Dusseldorf",
+    "country": "Germany",
+    "lat": 51.29,
+    "lon": 6.77,
+    "text": "Just north in Duisburg, a gas tank from an old steelworks was filled with water, and now it is a dive center 13 meters deep.",
+    "url": "https://www.duisburg.de/microsites/visit_duisburg/discover_the_city/industrial_heritage/landschaftspark-duisburg-nord",
+    "label": "About the dive center"
+  },
+  {
+    "name": "Frankfurt",
+    "country": "Germany",
+    "lat": 50.03,
+    "lon": 8.57,
+    "text": "Everyone always told me not to bother with the city, but I had half a day there in October 2025 and thought it was really cool.",
+    "url": "https://www.instagram.com/jkowall/p/DQZ7AEFDlh7/",
+    "label": "My post"
+  },
+  {
+    "name": "Heidelberg",
+    "country": "Germany",
+    "lat": 49.4,
+    "lon": 8.69,
+    "text": "I came back for a day in May 2018 and had a good drive on the autobahn getting there.",
+    "url": "https://www.instagram.com/jkowall/p/BiUYJjyHRg6/",
+    "label": "My post"
+  },
+  {
+    "name": "Leipzig",
+    "country": "Germany",
+    "lat": 51.34,
+    "lon": 12.38,
+    "text": "I walked a few neighborhoods in November 2025 and liked the old industrial buildings that have been put to new use.",
+    "url": "https://www.instagram.com/jkowall/p/DRp4hJyjl_T/",
+    "label": "My post",
+    "photo": "s-leipzig",
+    "alt": "A white high-speed train under the glass roof of Leipzig station."
+  },
+  {
+    "name": "Munich",
+    "country": "Germany",
+    "lat": 48.35,
+    "lon": 11.79,
+    "text": "I had a beer at the Altes Hackerhaus in November 2022, and it made my top 10 list.",
+    "url": "https://www.instagram.com/jkowall/p/Clb9oqZqHzi/",
+    "label": "My post"
+  },
+  {
+    "name": "Nuremberg",
+    "country": "Germany",
+    "lat": 49.5,
+    "lon": 11.08,
+    "text": "Paessler is based here. I got to the beer festival a couple of times in between work in June 2025.",
+    "url": "https://www.instagram.com/jkowall/p/DLNJFXTI-Ul/",
+    "label": "My post"
+  },
+  {
+    "name": "Würzburg",
+    "country": "Germany",
+    "lat": 49.79,
+    "lon": 9.94,
+    "text": "I took a day trip in February 2025 for the Residence, the view from the castle, and some local wine.",
+    "url": "https://www.instagram.com/jkowall/p/DGIJnMCNhxV/",
+    "label": "My post",
+    "photo": "s-wurzburg",
+    "alt": "The painted ceiling over the grand staircase of the Würzburg Residence."
+  },
+  {
+    "name": "Cayos Cochinos",
+    "country": "Honduras",
+    "lat": 15.97,
+    "lon": -86.47,
+    "text": "There is a seamount here with very large sponges at 85 feet.",
+    "url": "https://www.instagram.com/jkowall/p/CMKUAhZB3IX/",
+    "label": "My post",
+    "dive": 1
+  },
+  {
+    "name": "Roatan",
+    "country": "Honduras",
+    "lat": 16.32,
+    "lon": -86.52,
+    "text": "I had a great week of diving here in March 2021 before going on to Cayos Cochinos and Utila.",
+    "url": "https://www.instagram.com/jkowall/p/CL73y8lhh26/",
+    "label": "My post",
+    "dive": 1,
+    "photo": "s-roatan",
+    "alt": "Sunset over the sea from a boat off Roatan."
+  },
+  {
+    "name": "Utila",
+    "country": "Honduras",
+    "lat": 16.1,
+    "lon": -86.93,
+    "text": "I saw two southern stargazers here in March 2021. They bury themselves in the sand, and they are venomous, poisonous, and electric.",
+    "url": "https://www.instagram.com/jkowall/p/CMLSLTWBQtV/",
+    "label": "My post",
+    "dive": 1,
+    "photo": "s-stargazer",
+    "alt": "A southern stargazer, a flat, wide-headed fish, resting on white sand."
+  },
+  {
+    "name": "Hong Kong",
+    "country": "Hong Kong",
+    "lat": 22.31,
+    "lon": 113.91,
+    "text": "I spent Christmas 2022 in the airport here, two days after I was supposed to be home.",
+    "url": "https://www.instagram.com/jkowall/p/CmjvI60uI85/",
+    "label": "My post"
+  },
+  {
+    "name": "Budapest",
+    "country": "Hungary",
+    "lat": 47.44,
+    "lon": 19.26,
+    "text": "There is a flooded cave under the city, Molnár János, with about five and a half kilometers explored, and people dive it.",
+    "url": "https://en.wikipedia.org/wiki/Moln%C3%A1r_J%C3%A1nos_cave",
+    "label": "About the cave"
+  },
+  {
+    "name": "Alor",
+    "country": "Indonesia",
+    "lat": -8.13,
+    "lon": 124.6,
+    "text": "Fishermen here still freedive in wooden goggles to set woven traps on the reef. The soft coral is beautiful too.",
+    "url": "https://oceanographicmagazine.com/features/between-tradition-and-change-on-alor/",
+    "label": "About the fishermen",
+    "dive": 1,
+    "photo": "s-alor",
+    "alt": "A coastline with turquoise shallows, seen from a small plane."
+  },
+  {
+    "name": "Bali",
+    "country": "Indonesia",
+    "lat": -8.75,
+    "lon": 115.17,
+    "text": "The wreck of the USAT Liberty is about 40 meters off the beach at Tulamben, because a volcanic eruption pushed it back into the water in 1963.",
+    "url": "https://en.wikipedia.org/wiki/USAT_Liberty",
+    "label": "About the wreck"
+  },
+  {
+    "name": "Jakarta",
+    "country": "Indonesia",
+    "lat": -6.13,
+    "lon": 106.66,
+    "text": "I came through in December 2022 on the way to Raja Ampat.",
+    "url": "https://www.instagram.com/jkowall/p/CnAPIqvvyck/",
+    "label": "My Raja Ampat post"
+  },
+  {
+    "name": "Komodo",
+    "country": "Indonesia",
+    "lat": -8.49,
+    "lon": 119.89,
+    "text": "The sea slugs here can be smaller than your pinky nail, so photographing them at night is a challenge.",
+    "url": "https://www.instagram.com/jkowall/p/CwFq1PHOz0k/",
+    "label": "My post",
+    "dive": 1,
+    "photo": "s-komodo",
+    "alt": "An orange sunset over the islands of Komodo National Park."
+  },
+  {
+    "name": "Raja Ampat",
+    "country": "Indonesia",
+    "lat": -0.55,
+    "lon": 130.6,
+    "text": "We were lucky to see four walking sharks here in December 2022. This species lives nowhere else.",
+    "url": "https://www.instagram.com/jkowall/p/CnAPIqvvyck/",
+    "label": "My post",
+    "dive": 1,
+    "photo": "s-walking-shark",
+    "alt": "A spotted walking shark resting on coral at night."
+  },
+  {
+    "name": "Dublin",
+    "country": "Ireland",
+    "lat": 53.35,
+    "lon": -6.28,
+    "text": "We had whiskey at the Jameson distillery on Bow Street in March 2018.",
+    "url": "https://www.instagram.com/jkowall/p/Bf_dsBOhDjS/",
+    "label": "My post"
+  },
+  {
+    "name": "Galway",
+    "country": "Ireland",
+    "lat": 53.29,
+    "lon": -9.1,
+    "text": "We went to a falconry at Glenlo Abbey in March 2018, and it was awesome.",
+    "url": "https://www.instagram.com/jkowall/p/Bf8UslAhJXv/",
+    "label": "My post"
+  },
+  {
+    "name": "Tel Aviv",
+    "country": "Israel",
+    "lat": 32.01,
+    "lon": 34.89,
+    "text": "I was here for Logz.io in November 2021 and got a nice sunset over the Mediterranean from the office.",
+    "url": "https://www.instagram.com/jkowall/p/CWEWZ8oK9uJ/",
+    "label": "My post",
+    "photo": "s-tel-aviv",
+    "alt": "The sun setting into the sea behind the towers of Tel Aviv."
+  },
+  {
+    "name": "Rome",
+    "country": "Italy",
+    "lat": 41.8,
+    "lon": 12.25,
+    "text": "I climbed to the top of St. Peter's in July 2019, and that was a lot of steps.",
+    "url": "https://www.instagram.com/jkowall/p/BzsWznTAgpM/",
+    "label": "My post",
+    "photo": "s-vatican",
+    "alt": "St. Peter's Square from the top of the dome, with Rome behind it."
+  },
+  {
+    "name": "Turin",
+    "country": "Italy",
+    "lat": 45.2,
+    "lon": 7.65,
+    "text": "I came for Kappa FuturFestival in July 2019 and got to hear Dubfire.",
+    "url": "https://www.instagram.com/jkowall/p/BzlR8awg_oK/",
+    "label": "My post"
+  },
+  {
+    "name": "Tokyo",
+    "country": "Japan",
+    "lat": 35.55,
+    "lon": 139.78,
+    "text": "Divers see hammerheads off the Izu Peninsula, sometimes more than a hundred at once, about two and a half hours by train from the city.",
+    "url": "https://blog.padi.com/diving-in-south-izu-peninsula/",
+    "label": "Diving off Izu"
+  },
+  {
+    "name": "Kuala Lumpur",
+    "country": "Malaysia",
+    "lat": 2.75,
+    "lon": 101.71,
+    "text": "The Petronas Towers were the tallest buildings in the world until 2004, and they are still the tallest twin towers.",
+    "url": "https://en.wikipedia.org/wiki/Petronas_Towers",
+    "label": "About the towers"
+  },
+  {
+    "name": "Male",
+    "country": "Maldives",
+    "lat": 4.19,
+    "lon": 73.53,
+    "text": "I had the dive boat to myself one day in November 2019, and we went looking for whale sharks and mantas.",
+    "url": "https://www.instagram.com/jkowall/p/B5HKKSBAXVV/",
+    "label": "My post",
+    "dive": 1
+  },
+  {
+    "name": "Malta",
+    "country": "Malta",
+    "lat": 35.86,
+    "lon": 14.48,
+    "text": "I walked 20,000 steps through Valletta, Mdina, and Rabat in April 2026. HMS Maori, a destroyer sunk in 1942, is a dive right off Valletta.",
+    "url": "https://www.instagram.com/jkowall/p/DXocl4kDGiP/",
+    "label": "My post",
+    "dive": 1,
+    "photo": "s-malta",
+    "alt": "The Grand Harbour from the walls of Valletta."
+  },
+  {
+    "name": "Cancun",
+    "country": "Mexico",
+    "lat": 21.04,
+    "lon": -86.87,
+    "text": "The underwater museum here has about 500 sculptures standing on the sand in three to six meters of water.",
+    "url": "https://en.wikipedia.org/wiki/Canc%C3%BAn_Underwater_Museum",
+    "label": "About the museum"
+  },
+  {
+    "name": "Cozumel",
+    "country": "Mexico",
+    "lat": 20.52,
+    "lon": -86.93,
+    "text": "I keep coming back here, and most of my videos from it are eagle rays and swimthroughs.",
+    "url": "https://www.youtube.com/watch?v=RxWvUtWs9uM",
+    "label": "My eagle ray video",
+    "dive": 1
+  },
+  {
+    "name": "Amsterdam",
+    "country": "Netherlands",
+    "lat": 52.31,
+    "lon": 4.76,
+    "text": "I spoke at KubeCon here in April 2023, and it was nice to be back.",
+    "url": "https://www.instagram.com/jkowall/p/CrPo574tWb8/",
+    "label": "My post",
+    "photo": "s-amsterdam",
+    "alt": "A canal in Amsterdam lined with trees and tall houses."
+  },
+  {
+    "name": "Auckland",
+    "country": "New Zealand",
+    "lat": -37.01,
+    "lon": 174.79,
+    "text": "I finished my meetings in August 2016 and watched the sunset from the Sky Tower.",
+    "url": "https://www.instagram.com/jkowall/p/BI9PBVrBXuR/",
+    "label": "My post",
+    "photo": "s-auckland",
+    "alt": "Auckland harbor at sunset from the top of the Sky Tower."
+  },
+  {
+    "name": "Wellington",
+    "country": "New Zealand",
+    "lat": -41.29,
+    "lon": 174.78,
+    "text": "Te Papa has the only colossal squid on display in the world, and it is creepy.",
+    "url": "https://www.instagram.com/jkowall/p/BI01tR6hOvs/",
+    "label": "My post",
+    "photo": "s-colossal-squid",
+    "alt": "A colossal squid lying in a long glass tank."
+  },
+  {
+    "name": "Koror",
+    "country": "Palau",
+    "lat": 7.37,
+    "lon": 134.54,
+    "text": "I dove World War II sites here in May 2024, including a Corsair, a Zero, and a 470-foot Japanese ship, the Iro Maru.",
+    "url": "https://www.instagram.com/jkowall/p/C7eiD_8uXYw/",
+    "label": "My post",
+    "dive": 1,
+    "photo": "koror",
+    "alt": "The tail and wing of a sunken World War II Corsair, covered in growth."
+  },
+  {
+    "name": "Kimbe Bay",
+    "country": "Papua New Guinea",
+    "lat": -5.35,
+    "lon": 150.15,
+    "text": "I spent nearly two weeks diving here in 2026, and there were volcanoes on the horizon the whole way.",
+    "url": "https://www.instagram.com/jkowall/p/Ddpc176Duky/",
+    "label": "My post",
+    "dive": 1,
+    "photo": "kimbe-bay",
+    "alt": "A volcano across a calm blue sea, with a cloud on its peak."
+  },
+  {
+    "name": "Apo Island",
+    "country": "Philippines",
+    "lat": 9.07,
+    "lon": 123.27,
+    "text": "Fishermen on the island helped set up its marine sanctuary in 1982, and I had great diving here in February 2026.",
+    "url": "https://www.instagram.com/jkowall/p/DVNS35fjATy/",
+    "label": "My post",
+    "dive": 1,
+    "photo": "s-apo",
+    "alt": "A low green island under gray clouds, seen from a boat."
+  },
+  {
+    "name": "Bohol",
+    "country": "Philippines",
+    "lat": 9.74,
+    "lon": 124.57,
+    "text": "I stopped at Anda Beach in February 2026 to look for the very small animals.",
+    "url": "https://www.instagram.com/jkowall/p/DVHj7Ewjml2/",
+    "label": "My post",
+    "dive": 1
+  },
+  {
+    "name": "Cebu",
+    "country": "Philippines",
+    "lat": 10.31,
+    "lon": 123.98,
+    "text": "My 2026 trip to the Philippines ran through here, and I did 45 dives in all.",
+    "url": "https://www.instagram.com/jkowall/p/DWCqGMNDnN1/",
+    "label": "My post"
+  },
+  {
+    "name": "Malapascua",
+    "country": "Philippines",
+    "lat": 11.33,
+    "lon": 124.11,
+    "text": "The boat picks you up at 5 in the morning, because the thresher sharks come up to the reef around sunrise.",
+    "url": "https://www.youtube.com/watch?v=HTc-lbP-0LY",
+    "label": "My thresher shark video",
+    "dive": 1,
+    "photo": "malapascua",
+    "alt": "A thresher shark with a very long tail, in blue water."
+  },
+  {
+    "name": "Puerto Princesa",
+    "country": "Philippines",
+    "lat": 9.74,
+    "lon": 118.76,
+    "text": "I found two blue-ringed octopuses around Palawan in 2026. One was hiding and the other was trying to walk like a person.",
+    "url": "https://www.instagram.com/jkowall/p/DWzKFibDkrJ/",
+    "label": "My post",
+    "dive": 1,
+    "photo": "puerto-princesa",
+    "alt": "A blue-ringed octopus standing up on its arms."
+  },
+  {
+    "name": "Tubbataha",
+    "country": "Philippines",
+    "lat": 8.85,
+    "lon": 119.92,
+    "text": "The reef is 150 kilometers from the nearest city, so you live on a boat. I had five days there in 2026 and saw a whale shark.",
+    "url": "https://www.youtube.com/watch?v=T2SgF6X_uq8",
+    "label": "My whale shark video",
+    "dive": 1,
+    "photo": "tubbataha",
+    "alt": "A longnose hawkfish, white with a red grid, resting on coral."
+  },
+  {
+    "name": "Warsaw",
+    "country": "Poland",
+    "lat": 52.17,
+    "lon": 20.97,
+    "text": "Deepspot, outside the city, is a 45-meter-deep pool, and it was the deepest in the world when it opened.",
+    "url": "https://en.wikipedia.org/wiki/Deepspot",
+    "label": "About the pool"
+  },
+  {
+    "name": "Faro",
+    "country": "Portugal",
+    "lat": 37.01,
+    "lon": -7.97,
+    "text": "I walked the beach at Praia dos Salgados before work in April 2023, looking back across the ocean toward Miami.",
+    "url": "https://www.instagram.com/jkowall/p/CrcyPhxtD2u/",
+    "label": "My post",
+    "photo": "s-algarve",
+    "alt": "A wide empty beach in the Algarve in the early morning."
+  },
+  {
+    "name": "Lisbon",
+    "country": "Portugal",
+    "lat": 38.77,
+    "lon": -9.13,
+    "text": "The main tank at the Lisbon Oceanarium holds 5,000 cubic meters of water, with sharks, rays, and a big ocean sunfish.",
+    "url": "https://en.wikipedia.org/wiki/Lisbon_Oceanarium",
+    "label": "About the aquarium"
+  },
+  {
+    "name": "Singapore",
+    "country": "Singapore",
+    "lat": 1.36,
+    "lon": 103.99,
+    "text": "I had a few days here in July 2023 before getting on a dive boat in Indonesia.",
+    "url": "https://www.instagram.com/jkowall/p/CvONur0v8LL/",
+    "label": "My post"
+  },
+  {
+    "name": "Bratislava",
+    "country": "Slovakia",
+    "lat": 48.146,
+    "lon": 17.107,
+    "text": "I had one big beer here after a long day in June 2018, with an early start home the next morning.",
+    "url": "https://www.instagram.com/jkowall/p/BkniotvHPyp/",
+    "label": "My post"
+  },
+  {
+    "name": "Cape Town",
+    "country": "South Africa",
+    "lat": -33.97,
+    "lon": 18.6,
+    "text": "My Octopus Teacher was filmed in the kelp forest here, in False Bay near Simon's Town.",
+    "url": "https://en.wikipedia.org/wiki/My_Octopus_Teacher",
+    "label": "About the film"
+  },
+  {
+    "name": "Ngala",
+    "country": "South Africa",
+    "lat": -24.38,
+    "lon": 31.32,
+    "text": "We saw white lions and watched a pride hunt at night in May 2022.",
+    "url": "https://www.instagram.com/jkowall/p/CdIRZagKH0x/",
+    "label": "My post",
+    "photo": "s-lions",
+    "alt": "A white lion lying in tall dry grass, close up."
+  },
+  {
+    "name": "Stockholm",
+    "country": "Sweden",
+    "lat": 59.65,
+    "lon": 17.92,
+    "text": "The Vasa sailed about 1,300 meters in 1628 before it sank, and now the whole ship is in a museum here.",
+    "url": "https://en.wikipedia.org/wiki/Vasa_(ship)",
+    "label": "About the Vasa",
+    "photo": "s-stockholm",
+    "alt": "The harbor and the royal palace in Stockholm."
+  },
+  {
+    "name": "London",
+    "country": "United Kingdom",
+    "lat": 51.47,
+    "lon": -0.45,
+    "text": "I have been here more than 20 times, for work and to see family. A weekend usually means museums and music.",
+    "url": "https://www.instagram.com/jkowall/p/DXD4PpHjE-0/",
+    "label": "My post"
+  },
+  {
+    "name": "Anchorage",
+    "country": "United States",
+    "lat": 61.17,
+    "lon": -149.99,
+    "text": "Lake Hood, next to the airport, is a seaplane base that handles about 190 flights a day.",
+    "url": "https://en.wikipedia.org/wiki/Lake_Hood_Seaplane_Base",
+    "label": "About Lake Hood"
+  },
+  {
+    "name": "Aspen",
+    "country": "United States",
+    "lat": 39.22,
+    "lon": -106.87,
+    "text": "The view of the slopes was nice in June 2021, but the cold is not my jam.",
+    "url": "https://www.instagram.com/jkowall/p/CQi0Uxjh5W-/",
+    "label": "My post",
+    "photo": "s-aspen",
+    "alt": "A dark green mountain above Aspen under a cloudy evening sky."
+  },
+  {
+    "name": "Atlanta",
+    "country": "United States",
+    "lat": 33.64,
+    "lon": -84.43,
+    "text": "The Georgia Aquarium keeps whale sharks in a tank that holds 6.3 million gallons.",
+    "url": "https://en.wikipedia.org/wiki/Georgia_Aquarium",
+    "label": "About the aquarium"
+  },
+  {
+    "name": "Austin",
+    "country": "United States",
+    "lat": 30.19,
+    "lon": -97.67,
+    "text": "Franklin Barbecue has the best brisket ever. I have come for Formula 1 and MotoGP too.",
+    "url": "https://www.instagram.com/jkowall/p/B4Q51v0g3Ri/",
+    "label": "My post"
+  },
+  {
+    "name": "Boston",
+    "country": "United States",
+    "lat": 42.36,
+    "lon": -71.01,
+    "text": "I went to college here, at Wentworth, and I have been back about 35 times since 2012, including for shows and games at Fenway Park.",
+    "url": "https://www.instagram.com/jkowall/p/Dbi89vijl7S/",
+    "label": "My post",
+    "photo": "s-fenway",
+    "alt": "A baseball game at Fenway Park in full sun."
+  },
+  {
+    "name": "Bozeman",
+    "country": "United States",
+    "lat": 45.78,
+    "lon": -111.16,
+    "text": "I flew in here on the way to Yellowstone. The Museum of the Rockies has 13 Tyrannosaurus rex specimens.",
+    "url": "https://en.wikipedia.org/wiki/Museum_of_the_Rockies",
+    "label": "About the museum"
+  },
+  {
+    "name": "Chicago",
+    "country": "United States",
+    "lat": 41.98,
+    "lon": -87.9,
+    "text": "The Rouse Simmons sank in 1912 on its way here with a load of Christmas trees, and they are still in the hold.",
+    "url": "https://en.wikipedia.org/wiki/Rouse_Simmons",
+    "label": "About the wreck",
+    "photo": "s-chicago",
+    "alt": "The Chicago River and its bridges on a clear day."
+  },
+  {
+    "name": "Dallas",
+    "country": "United States",
+    "lat": 32.9,
+    "lon": -97.04,
+    "text": "Athens Scuba Park, southeast of the city, has a sunken C-140 jet and Ray Price's old tour bus.",
+    "url": "https://texastimetravel.com/directory/athens-scuba-park",
+    "label": "About the scuba park"
+  },
+  {
+    "name": "Denver",
+    "country": "United States",
+    "lat": 39.86,
+    "lon": -104.67,
+    "text": "I made a quick trip in June 2026 for mountains and music.",
+    "url": "https://www.instagram.com/jkowall/p/DZa_Z38jk6_/",
+    "label": "My post",
+    "photo": "s-golden",
+    "alt": "A river running past a rocky hillside in Golden, Colorado."
+  },
+  {
+    "name": "Des Moines",
+    "country": "United States",
+    "lat": 41.53,
+    "lon": -93.66,
+    "text": "The Iowa State Fair has had a cow made of butter since 1911, and it takes about 600 pounds.",
+    "url": "https://www.iowastatefair.org/about/butter-cow",
+    "label": "About the butter cow"
+  },
+  {
+    "name": "Detroit",
+    "country": "United States",
+    "lat": 42.21,
+    "lon": -83.35,
+    "text": "I came for Movement, the electronic music festival, in May 2025, and for KubeCon in 2022.",
+    "url": "https://www.instagram.com/jkowall/p/DKK_NtcufWl/",
+    "label": "My post"
+  },
+  {
+    "name": "Houston",
+    "country": "United States",
+    "lat": 29.98,
+    "lon": -95.34,
+    "text": "There is a whole Saturn V on its side at the Johnson Space Center, and the engines are enormous.",
+    "url": "https://www.instagram.com/jkowall/p/Bs0wBOdHKIU/",
+    "label": "My post"
+  },
+  {
+    "name": "Kansas City",
+    "country": "United States",
+    "lat": 39.3,
+    "lon": -94.71,
+    "text": "Across the state, divers go into the Bonne Terre Mine, which flooded after it closed in 1962.",
+    "url": "https://en.wikipedia.org/wiki/Bonne_Terre_Mine",
+    "label": "About the mine"
+  },
+  {
+    "name": "Key Largo",
+    "country": "United States",
+    "lat": 25.0,
+    "lon": -80.37,
+    "text": "Two of my favorite wrecks are here, the Duane and the Bibb. They are 327-foot Coast Guard cutters, sunk as reefs in 1987.",
+    "url": "https://www.instagram.com/jkowall/p/CNfH8wihGSY/",
+    "label": "My post",
+    "dive": 1,
+    "photo": "s-key-largo",
+    "alt": "Rebreathers and tanks at the back of a boat leaving Key Largo."
+  },
+  {
+    "name": "Las Vegas",
+    "country": "United States",
+    "lat": 36.08,
+    "lon": -115.15,
+    "text": "A B-29 bomber went into Lake Mead, just east of the city, in 1948, and it is still down there.",
+    "url": "https://www.nps.gov/lake/learn/historic-lake-mead-b-29.htm",
+    "label": "About the B-29"
+  },
+  {
+    "name": "Los Angeles",
+    "country": "United States",
+    "lat": 33.94,
+    "lon": -118.41,
+    "text": "Casino Point, off Catalina Island, is an underwater park where you can dive with bright orange garibaldi.",
+    "url": "https://en.wikipedia.org/wiki/Santa_Catalina_Island_(California)",
+    "label": "About Catalina"
+  },
+  {
+    "name": "Minneapolis",
+    "country": "United States",
+    "lat": 44.88,
+    "lon": -93.22,
+    "text": "North of the city, near Crosby, people dive flooded iron mines with whole forests still standing on the bottom.",
+    "url": "https://www.scubadiving.com/diving-cuyuna-mine-pits-minnesota",
+    "label": "Diving the mines"
+  },
+  {
+    "name": "New Orleans",
+    "country": "United States",
+    "lat": 29.99,
+    "lon": -90.26,
+    "text": "This is one of my favorite cities to visit, and the DEMA dive show was here in November 2026.",
+    "url": "https://www.instagram.com/jkowall/p/DfsGKTNlTHw/",
+    "label": "My post"
+  },
+  {
+    "name": "New York",
+    "country": "United States",
+    "lat": 40.64,
+    "lon": -73.78,
+    "text": "The Andrea Doria sank on its way here in 1956, and divers call it the Mount Everest of scuba diving.",
+    "url": "https://en.wikipedia.org/wiki/SS_Andrea_Doria",
+    "label": "About the wreck"
+  },
+  {
+    "name": "Orlando",
+    "country": "United States",
+    "lat": 28.43,
+    "lon": -81.31,
+    "text": "Manatees come into Blue Spring, north of the city, in winter because the water stays at 73 degrees.",
+    "url": "https://en.wikipedia.org/wiki/Blue_Spring_State_Park",
+    "label": "About the spring"
+  },
+  {
+    "name": "Philadelphia",
+    "country": "United States",
+    "lat": 39.87,
+    "lon": -75.24,
+    "text": "The USS Olympia, at Penn's Landing, is the oldest steel American warship still afloat. There was once a plan to sink it as a reef.",
+    "url": "https://en.wikipedia.org/wiki/USS_Olympia_(C-6)",
+    "label": "About the ship"
+  },
+  {
+    "name": "Phoenix",
+    "country": "United States",
+    "lat": 33.43,
+    "lon": -112.01,
+    "text": "The Musical Instrument Museum has more than 7,500 instruments from over 200 countries and territories.",
+    "url": "https://mim.org/about-mim/",
+    "label": "About the museum"
+  },
+  {
+    "name": "Pittsburgh",
+    "country": "United States",
+    "lat": 40.49,
+    "lon": -80.23,
+    "text": "A B-25 bomber went down in the Monongahela River in 1956, and the search never found it.",
+    "url": "https://newsinteractive.post-gazette.com/thedigs/2013/01/29/the-mystery-of-pittsburghs-missing-bomber/",
+    "label": "About the missing bomber"
+  },
+  {
+    "name": "Portland",
+    "country": "United States",
+    "lat": 45.59,
+    "lon": -122.6,
+    "text": "I found insulated growlers at Base Camp Brewing in June 2016, and they are awesome.",
+    "url": "https://www.instagram.com/jkowall/p/BHLiE5PBqSs/",
+    "label": "My post"
+  },
+  {
+    "name": "Raleigh-Durham",
+    "country": "United States",
+    "lat": 35.88,
+    "lon": -78.79,
+    "text": "The U-352, a German submarine sunk in 1942, is 115 feet down off the coast here.",
+    "url": "https://en.wikipedia.org/wiki/German_submarine_U-352",
+    "label": "About the U-352"
+  },
+  {
+    "name": "Rochester",
+    "country": "United States",
+    "lat": 43.12,
+    "lon": -77.67,
+    "text": "HMS Ontario, a British warship that sank in 1780, was found in Lake Ontario in 2008, and the people who found it won't say where.",
+    "url": "https://en.wikipedia.org/wiki/HMS_Ontario_(1780)",
+    "label": "About the wreck"
+  },
+  {
+    "name": "Salt Lake City",
+    "country": "United States",
+    "lat": 40.79,
+    "lon": -111.98,
+    "text": "I worked the Spacelift booth at KubeCon here in November 2026, answered Jaeger and OpenTofu questions, and caught a Mammoth hockey game.",
+    "url": "https://www.instagram.com/jkowall/p/DfsGmV7lbdk/",
+    "label": "My post"
+  },
+  {
+    "name": "San Diego",
+    "country": "United States",
+    "lat": 32.73,
+    "lon": -117.19,
+    "text": "I went through the submarine at the Maritime Museum in October 2025 and watched a destroyer go by.",
+    "url": "https://www.instagram.com/jkowall/p/DP8_YLekW4n/",
+    "label": "My post",
+    "photo": "s-san-diego",
+    "alt": "A gray Navy destroyer passing San Diego."
+  },
+  {
+    "name": "San Francisco",
+    "country": "United States",
+    "lat": 37.62,
+    "lon": -122.38,
+    "text": "I have been here about 50 times since 2013, and it's a city I'm very at home in.",
+    "url": "https://www.instagram.com/jkowall/p/DanwJRBCcVk/",
+    "label": "My post"
+  },
+  {
+    "name": "Seattle",
+    "country": "United States",
+    "lat": 47.45,
+    "lon": -122.31,
+    "text": "I gave the opening keynote at OpenSearchCon here in September 2022 and watched the sunset from Ray's Boathouse that evening.",
+    "url": "https://www.instagram.com/jkowall/p/CiyrTwJrJE1/",
+    "label": "My post",
+    "photo": "s-seattle",
+    "alt": "A calm sunset over Puget Sound."
+  },
+  {
+    "name": "South Florida",
+    "country": "United States",
+    "lat": 26.53,
+    "lon": -80.03,
+    "text": "This is home. I've logged <!--dives--> dives in Florida since <!--since-->, <!--rebreather--> of them on a rebreather, and most were between Jupiter and Fort Lauderdale.",
+    "url": "https://www.youtube.com/watch?v=T6VGkNYspXU",
+    "label": "Me with a goliath grouper, by Mike Green",
+    "dive": 1,
+    "photo": "south-florida",
+    "alt": "The face of a goliath grouper, close to the camera.",
+    "home": 1
+  },
+  {
+    "name": "Washington, DC",
+    "country": "United States",
+    "lat": 38.85,
+    "lon": -77.04,
+    "text": "More than 100 wooden steamships from World War I are sitting in Mallows Bay, just down the Potomac.",
+    "url": "https://en.wikipedia.org/wiki/Mallows_Bay",
+    "label": "About the ships"
+  },
+  {
+    "name": "Yellowstone",
+    "country": "United States",
+    "lat": 44.46,
+    "lon": -110.83,
+    "text": "We drove more than 800 miles and hiked 60 in a week in the fall of 2025. I had never seen bison in those numbers.",
+    "url": "https://www.instagram.com/jkowall/p/DP0Tjo5DpzX/",
+    "label": "My post",
+    "photo": "s-bison",
+    "alt": "A bison in profile on a grassy ridge."
+  },
+  {
+    "name": "Istanbul",
+    "country": "Turkey",
+    "lat": 41.01,
+    "lon": 28.98,
+    "text": "I was here in April 2022. Under the old city is a cistern from the 6th century, with 336 marble columns and room for 80,000 cubic meters of water.",
+    "url": "https://en.wikipedia.org/wiki/Basilica_Cistern",
+    "label": "About the cistern"
+  },
+  {
+    "name": "Copenhagen",
+    "country": "Denmark",
+    "lat": 55.68,
+    "lon": 12.57,
+    "text": "I came here from Istanbul in May 2022. The harbor is clean enough to swim in, and the first harbor bath opened in 2002.",
+    "url": "https://en.wikipedia.org/wiki/Copenhagen_Harbour_Baths",
+    "label": "About the harbor baths"
+  }
+]

@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.jpg binary
+*.webp binary
+*.png binary
+*.woff2 binary
+src/rig.js linguist-generated
+package-lock.json linguist-generated

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jonah Kowall</title>
+<meta name="description" content="Jonah Kowall runs product and design at Spacelift, works on Jaeger, OpenSearch, and OpenTelemetry, builds dive apps, and dives a rebreather in South Florida and around the world.">
+<link rel="canonical" href="https://kowall.net/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kowall.net/">
+<meta property="og:title" content="Jonah Kowall">
+<meta property="og:description" content="Jonah Kowall runs product and design at Spacelift, works on Jaeger, OpenSearch, and OpenTelemetry, builds dive apps, and dives a rebreather in South Florida and around the world.">
+<meta property="og:image" content="https://kowall.net/og.jpg">
+<meta property="og:image:alt" content="A rebreather diver over a coral reef, with the sun and a boat on the surface above.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#04222f">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#diving">Skip to the content</a>
+<header class="top">
+  <a class="me" href="#home">Jonah Kowall</a>
+  <div class="day" aria-hidden="true"><svg viewBox="0 0 96 42"><path d="M4 21 Q26 -9 48 21 T92 21"/><path class="sea" d="M0 21H96"/><circle r="4" cx="26" cy="6"/></svg><span>Midday</span></div>
+  <button class="open" popovertarget="menu">Menu</button>
+  <nav id="menu" popover aria-label="Sections">
+    <a href="#diving">Diving</a><a href="#career">Career</a><a href="#source">Open source</a><a href="#apps">Apps</a><a href="#travel">Travel</a><a href="#wildlife">Wildlife</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section id="home" class="scene hero" data-day="0" data-label="Midday">
+  <img class="still" src="img/reef-lit.jpg" alt="Looking up from a bright coral reef at a rebreather diver, with the sun and a boat on the surface above." fetchpriority="high">
+  <canvas aria-hidden="true"></canvas>
+  <div class="words">
+    <h1>Jonah Kowall</h1>
+    <p>I run product and design at <a href="https://spacelift.io/">Spacelift</a>, work on open source projects like <a href="https://www.jaegertracing.io/">Jaeger</a> and <a href="https://opensearch.org/">OpenSearch</a>, and build <a href="#apps">dive apps</a>. When I'm not working, I'm usually underwater on a <a href="#rebreather">rebreather</a>.</p>
+    <p class="hint"><span class="mouse">Move your light over the reef to bring the color back.</span><span class="touch">Drag to move your light.</span></p>
+  </div>
+  <div class="clue">
+    <button type="button" class="act quiet" aria-label="Where is the octopus?" aria-expanded="false" aria-controls="clue">?</button>
+    <p id="clue" role="status">An octopus is hiding in the circle. Hold your light there to see it.</p>
+    <i></i>
+  </div>
+</section>
+
+<section id="diving" class="water" data-day="0.06" data-label="Midday">
+  <div class="in diver">
+    <div>
+      <h2>I live in South Florida, so I dive all year</h2>
+      <p>The water off Boynton and Pompano Beach stays in the low 70s even at its coldest, so there is no off-season here, and I've logged <!--dives--> dives in Florida since <!--since-->. I got serious about technical diving eight years ago, and now I mostly dive a <a href="#rebreather">rebreather</a>, often with <a href="https://www.youtube.com/watch?v=BymXXl2X2Vs">a scooter</a>. I've also trained in underwater photography, <a href="https://trimix-blender.com/">gas blending</a>, and cylinder inspection.</p>
+      <p>When I <a href="#travel">travel to dive</a>, I'm usually after sharks or very small animals. I post what I find on <a href="https://www.instagram.com/jkowall/">Instagram</a> and <a href="https://www.youtube.com/@jkowall">YouTube</a>.</p>
+    </div>
+    <figure class="portrait"><img src="img/photo/jonah.webp" srcset="img/photo/jonah-1000.webp 1000w, img/photo/jonah.webp 1600w" sizes="(max-width: 860px) 91vw, 45vw" width="1600" height="1202" loading="lazy" alt="Jonah underwater in a blue mask, wearing a chest-mount rebreather and holding a dive light, with a reef wall behind."><figcaption>Photo by <a href="https://www.instagram.com/papointerdiver/">Mike Green</a></figcaption></figure>
+  </div>
+  <div class="in pair">
+    <figure style="--r:1.3333"><img src="img/photo/scooter.webp" srcset="img/photo/scooter-1000.webp 1000w, img/photo/scooter.webp 1600w" sizes="(max-width: 640px) 91vw, 43vw" width="1600" height="1200" loading="lazy" alt="Jonah over a reef on a rebreather, holding a long gray underwater scooter by the handle."><figcaption>On the rebreather with a scooter in 2026. Photo by <a href="https://www.instagram.com/papointerdiver/">Mike Green</a></figcaption></figure>
+    <figure style="--r:1.4981"><img src="img/photo/wreck.webp" srcset="img/photo/wreck-1000.webp 1000w, img/photo/wreck.webp 1600w" sizes="(max-width: 640px) 91vw, 48vw" width="1600" height="1068" loading="lazy" alt="The tall bow of a sunken ship in blue water, with a diver swimming below it."><figcaption>The bow of a wreck in the Florida Keys, in 2020. The diver gives you an idea of the size.</figcaption></figure>
+  </div>
+  <div class="in" id="conditions">
+    <div><h3>The water right now</h3><p class="asof small" hidden></p></div>
+    <p class="instead"><span hidden>I can't load the readings right now. </span>NOAA has the live numbers: temperature and waves from the <a href="https://www.ndbc.noaa.gov/station_page.php?station=41122">Hollywood Beach buoy</a>, and the tide at <a href="https://tidesandcurrents.noaa.gov/stationhome.html?id=8722862">Hillsboro Inlet</a> in Pompano Beach.</p>
+    <dl hidden>
+      <div data-reading="water"><dt>Temperature</dt><dd><b></b> <span></span><p><a></a></p></dd></div>
+      <div data-reading="waves"><dt>Waves</dt><dd><b></b> <span></span><p><a></a></p></dd></div>
+      <div data-reading="tide"><dt>Tide</dt><dd><b></b> <span></span><svg viewBox="0 0 76 26" aria-hidden="true"><path d="M4 22C16.4 22 25.6 4 38 4S59.6 22 72 22"/><circle r="4"/></svg><p><a></a></p></dd></div>
+    </dl>
+  </div>
+
+  <figure class="band" id="shark">
+    <img class="still" src="img/photo/thresher.webp" width="2400" height="1472" loading="lazy" alt="A thresher shark from below, with the sun behind it and a tail as long as its body.">
+    <canvas aria-hidden="true"></canvas>
+    <figcaption class="in"><p>A <a href="https://www.instagram.com/jkowall/p/DWCqGMNDnN1/">thresher shark</a> off Malapascua in the Philippines, in early 2026. It's the only place in the world where you can count on seeing them, and the boat leaves before sunrise. I also got <a href="https://www.youtube.com/watch?v=HTc-lbP-0LY">one on video</a> checking me out.</p></figcaption>
+  </figure>
+
+  <div class="in photos">
+    <h2>What I've seen lately</h2>
+    <div class="strip">
+    <div class="line">
+      <figure style="--r:1.7592"><a href="https://www.instagram.com/jkowall/p/DTeS5__juL6/"><img src="img/photo/goliath.webp" srcset="img/photo/goliath-1000.webp 1000w, img/photo/goliath.webp 1600w" sizes="(max-width: 640px) 84vw, 51vw" width="1600" height="910" loading="lazy" alt="A goliath grouper the size of a person, brown with dark bars, swimming over sand."></a><figcaption>This goliath grouper came out of the blue in January 2026 to check me out. After a long faceoff, it did not eat my camera.</figcaption></figure>
+      <figure style="--r:1.4054"><a href="https://www.instagram.com/jkowall/p/DWzKFibDkrJ/"><img src="img/photo/octopus.webp" srcset="img/photo/octopus-1000.webp 1000w, img/photo/octopus.webp 1600w" sizes="(max-width: 640px) 84vw, 40vw" width="1600" height="1138" loading="lazy" alt="A small yellow octopus covered in bright blue rings, standing on its arms."></a><figcaption>A blue-ringed octopus in Palawan, trying to walk like a person.</figcaption></figure>
+    </div>
+    <div class="line three">
+      <figure style="--r:1.2442"><a href="https://www.instagram.com/jkowall/p/Dd1sEBmDg2V/"><img src="img/photo/sundial.webp" srcset="img/photo/sundial-1000.webp 1000w, img/photo/sundial.webp 1600w" sizes="(max-width: 640px) 84vw, 31vw" width="1600" height="1286" loading="lazy" alt="A striped spiral shell with the snail's feelers out, crossing black sand."></a><figcaption>A snail in Papua New Guinea. You don't see any of this unless you stop finning and stare at the bottom for a while.</figcaption></figure>
+      <figure style="--r:1.2162"><a href="https://www.instagram.com/jkowall/p/DWlbVQfDvm2/"><img src="img/photo/sea-slug.webp" srcset="img/photo/sea-slug-1000.webp 1000w, img/photo/sea-slug.webp 1600w" sizes="(max-width: 640px) 84vw, 30vw" width="1600" height="1316" loading="lazy" alt="A purple, black, white and yellow sea slug seen from the front."></a><figcaption>A nudibranch, which is a kind of sea slug, from my trip to the Philippines.</figcaption></figure>
+      <figure style="--r:1.1666"><a href="https://www.instagram.com/jkowall/p/DeCJohUkVxA/"><img src="img/photo/cuttlefish.webp" srcset="img/photo/cuttlefish-1000.webp 1000w, img/photo/cuttlefish.webp 1600w" sizes="(max-width: 640px) 84vw, 29vw" width="1600" height="1372" loading="lazy" alt="A dark cuttlefish with white speckles, looking at the camera."></a><figcaption>A cuttlefish in Papua New Guinea.</figcaption></figure>
+    </div>
+    <div class="line">
+      <figure style="--r:1.5002"><a href="https://www.instagram.com/jkowall/p/DeHV_ZUjtdM/"><img src="img/photo/hawksbill.webp" srcset="img/photo/hawksbill-1000.webp 1000w, img/photo/hawksbill.webp 1600w" sizes="(max-width: 640px) 84vw, 45vw" width="1600" height="1066" loading="lazy" alt="A hawksbill turtle swimming past a reef wall."></a><figcaption>After days of staring at sand for something the size of a fingernail, it was nice to look up and see a hawksbill.</figcaption></figure>
+      <figure style="--r:1.5002"><a href="https://www.instagram.com/jkowall/p/DXPrWRVn5w0/"><img src="img/photo/frogfish.webp" srcset="img/photo/frogfish-1000.webp 1000w, img/photo/frogfish.webp 1600w" sizes="(max-width: 640px) 84vw, 45vw" width="1600" height="1066" loading="lazy" alt="The wide mouth of a green and pink frogfish that looks like a sponge."></a><figcaption>I'm officially calling it: I have a frogfish problem.</figcaption></figure>
+    </div>
+    <div class="line">
+      <figure style="--r:2.2062"><img src="img/photo/reef.webp" srcset="img/photo/reef-1000.webp 1000w, img/photo/reef.webp 2000w" sizes="(max-width: 640px) 84vw, 91vw" width="2000" height="907" loading="lazy" alt="A wide slope of brown and green corals with hundreds of small fish above it."><figcaption>A reef in the Philippines, in 2026.</figcaption></figure>
+    </div>
+    </div>
+  </div>
+</section>
+
+<div class="surface">
+<section id="rebreather" class="scene deck" data-day="0.42" data-label="Sunset">
+  <img class="still" src="img/deck.jpg" loading="lazy" alt="A chest-mount rebreather standing on a wet teak deck at sunset.">
+  <img class="plate" src="img/deck-empty.jpg" alt="" hidden>
+  <canvas class="unit" aria-hidden="true"></canvas>
+  <div class="tags" aria-hidden="true"></div>
+  <canvas class="wet" aria-hidden="true"></canvas>
+  <div class="words">
+    <h2>My rebreather</h2>
+    <p>It takes the carbon dioxide out of the breath I let out, adds oxygen, and gives it back to me. That means no bubbles, so animals come much closer. I learned this kind of unit in February 2025 with <a href="https://barefootbentley.com/">John Bentley</a>, and the SS United States was <a href="https://www.instagram.com/jkowall/p/DGjVYO4xGLZ/">in the background</a> of my first local dive on it.</p>
+    <div class="tools"><button class="act" data-apart aria-pressed="false">Take it apart</button><span class="hint">Drag to turn it</span></div>
+  </div>
+</section>
+</div>
+
+<section id="career" class="career" data-day="0.55" data-label="Dusk">
+  <div class="in head"><h2>Where I've worked</h2><p>I ran infrastructure and monitoring for 15 years, covered it as an analyst at Gartner, and have built products for it since 2015. Each tank is a job. I also wrote about <a href="https://www.linkedin.com/pulse/bringing-founders-vision-life-jonah-kowall-xcl0e/">working with the founders</a> of four of these companies.</p></div>
+  <div class="stage">
+    <div class="shot"><div class="frame">
+      <img class="still" src="img/tanks-lit.webp" width="2000" height="1500" loading="lazy" alt="Eight scuba cylinders chained along a tiled wall at dusk, each with a strip of tape. The names, left to right, are pre-2011, Gartner, AppDynamics, Kentik, Logz.io, Aiven, Paessler, and Spacelift.">
+      <canvas aria-hidden="true"></canvas>
+      <div class="picker"></div>
+    </div></div>
+    <div class="jobs in">
+      <div class="job" id="spacelift" data-x="88.74"><div><h3>Spacelift</h3><p class="role">SVP, Product and Design</p><p class="when">April 2026 to now</p></div><div>
+        <p>Spacelift runs OpenTofu, Terraform, and other infrastructure code for platform teams, with policies and approvals built in. I run product and design across Deploy, Flows, and Intelligence. In November 2026 we launched Run Observability, which reads the OpenTelemetry traces OpenTofu now emits and turns them into answers about slow runs. Spacelift helped build that tracing, so any OpenTofu user can send the same traces to Jaeger for free.</p>
+        <p class="more"><a href="https://spacelift.io/">spacelift.io</a><a href="https://www.prnewswire.com/news-releases/spacelift-launches-run-observability-turning-opentofu-traces-into-valuable-insights-for-platform-teams-302933009.html">Run Observability</a><a href="https://vmblog.com/video/spacelift-at-kubecon-na-2026-opentofu-ai-governance-run-observability-jonah-kowall-interview/">KubeCon interview</a><a href="https://www.prnewswire.com/news-releases/spacelift-adds-senior-leaders-in-sales-and-product-as-growth-momentum-accelerates-with-spacelift-intelligence-302762880.html">Announcement</a></p></div></div>
+      <div class="job" id="paessler" data-x="77.41"><div><h3>Paessler</h3><p class="role">SVP, Product and Design</p><p class="when">October 2024 to May 2026</p></div><div>
+        <p>In 2006 my team at Thomson was wrestling with a sprawling storage network, and we found PRTG to monitor it. Eighteen years later I went to work for the company in Nuremberg that makes it, running product and design. PRTG monitors networks, servers, and industrial equipment. The roadmap I worked on had a new time-series database, probes that run on more than Windows, and sensor recommendations.</p>
+        <p class="more"><a href="https://www.paessler.com/">paessler.com</a><a href="https://blog.paessler.com/prtg-2025-roadmap-unified-monitoring-for-your-entire-it-and-ot-infrastructure">The 2025 roadmap</a><a href="https://blog.paessler.com/author/jonah-kowall">My posts</a></p></div></div>
+      <div class="job" id="aiven" data-x="66.07"><div><h3>Aiven</h3><p class="role">VP, Product Management</p><p class="when">November 2022 to 2024</p></div><div>
+        <p>Aiven runs open source databases and streaming, such as PostgreSQL, Kafka, and OpenSearch, as a managed service on the big clouds. I grew the product management team to 25 people, and we shipped about two new products a year, including Dragonfly for caching in March 2024. I also wrote up our Kafka benchmarks on AWS Graviton and AMD chips, and when it makes sense for customers to run the service in their own cloud accounts.</p>
+        <p class="more"><a href="https://aiven.io/">aiven.io</a><a href="https://thenewstack.io/kafka-benchmarking-on-aws-graviton2-graviton3-and-amd/">Kafka benchmarks</a><a href="https://thenewstack.io/should-you-bring-your-own-cloud/">Bring your own cloud</a><a href="https://aiven.io/blog/aiven-for-dragonfly-unleash-super-fast-caching">Dragonfly</a><a href="https://www.businesswire.com/news/home/20221129005090/en">Announcement</a></p></div></div>
+      <div class="job" id="logz" data-x="54.74"><div><h3>Logz.io</h3><p class="role">CTO</p><p class="when">April 2020 to November 2022</p></div><div>
+        <p>I joined to get back to my roots in open source. Logz.io gives engineering teams logs, metrics, and traces built on open source software. I also led the security product and was the acting CISO. In 2021, after Elasticsearch moved off its open source license, Logz.io backed the fork that became OpenSearch, and I was on the founding team. I'm still on its Technical Steering Committee.</p>
+        <p class="more"><a href="https://logz.io/">logz.io</a><a href="https://logz.io/blog/opensearch-elasticsearch-fork/">Why we backed the fork</a><a href="https://thenewstack.io/elk-and-the-role-of-open-source-in-the-enterprise/">ELK and open source</a><a href="https://www.opensourceforu.com/2020/04/logz-io-appoints-jonah-kowall-as-cto-to-boost-strategic-vision-and-leadership-in-open-source-observability/">Announcement</a></p></div></div>
+      <div class="job" id="kentik" data-x="43.4"><div><h3>Kentik</h3><p class="role">CTO</p><p class="when">April 2019 to April 2020</p></div><div>
+        <p>In February 2019 I wrote that network performance monitoring was broken, because the tools were built as appliances and couldn't handle the cloud or the internet traffic it depends on. Two months later I joined Kentik as CTO, leading product management, engineering, design, and product marketing. Kentik analyzes network traffic in real time for enterprises, clouds, and service providers, and Avi Freedman, one of its founders, runs it.</p>
+        <p class="more"><a href="https://www.kentik.com/">kentik.com</a><a href="https://techmm.blogspot.com/2019/02/npm-is-broken.html">NPM is Broken</a><a href="https://www.kentik.com/blog/author/jonah-kowall/">My posts</a><a href="https://www.kentik.com/press-releases/kentik-appoints-jonah-kowall-as-chief-technology-officer/">Announcement</a></p></div></div>
+      <div class="job" id="appdynamics" data-x="32.07"><div><h3>AppDynamics</h3><p class="role">VP, Market Development and Insights</p><p class="when">February 2015 to April 2019</p></div><div>
+        <p>I took a new role that covered the roadmap, strategy, and new markets, and I worked with partners including IBM, SAP, and ServiceNow. We filed to go public, and in January 2017 Cisco bought the company for $3.7 billion, just before the IPO. I stayed on at Cisco for two more years, and I spent half of my last day <a href="https://www.instagram.com/jkowall/p/BvUeKeanZSG/">volunteering at a wildlife hospital</a>.</p>
+        <p class="more"><a href="https://www.appdynamics.com/">appdynamics.com</a><a href="https://www.infoworld.com/article/2252040/cisco-snatches-appdynamics-from-ipo-market-for-37b.html">The Cisco deal</a><a href="https://www.apmdigest.com/appdynamics-appoints-jonah-kowall-as-vp-of-market-development-and-insights">Announcement</a></p></div></div>
+      <div class="job" id="gartner" data-x="20.73"><div><h3>Gartner</h3><p class="role">Research Vice President, IT Operations</p><p class="when">March 2011 to February 2015</p></div><div>
+        <p>I went to Gartner after 15 years of running the kind of systems I wrote about. I covered application, network, and infrastructure monitoring, plus IT operations analytics. I led the Magic Quadrant for application performance monitoring. I also helped define network performance monitoring and diagnostics as a market, created its Magic Quadrant, and coined the term "network packet broker," which is still what that category is called.</p>
+        <p class="more"><a href="https://www.gartner.com/analyst/39722">My Gartner page</a><a href="https://www.apmdigest.com/gartner-releases-2014-magic-quadrant-for-apm">The 2014 Magic Quadrant</a><a href="https://www.apmdigest.com/jonah-kowall-announces-departure-from-gartner">When I left</a></p></div></div>
+      <div class="job" id="before" data-x="10.92" data-short="Pre-2011"><div><h3>Before Gartner</h3><p class="role">Co-founder, CTO, CISO, and operations</p><p class="when">1994 to 2011</p></div><div>
+        <p>I started in 1994 as a network administrator and developer, studied computer science at <a href="https://wit.edu/">Wentworth</a> in Boston, and committed code to <a href="https://www.freebsd.org/">FreeBSD</a>. In 1996 I co-founded Content Advisor, one of the first content filtering companies. After that I was CTO of PowerSteering Software for four years, and then chief information security officer at CCBN, which Thomson bought. By 2007 I ran monitoring for what became Thomson Reuters, with 28 people in Boston, New York, and India watching more than 10,000 network devices and 10,000 servers. One night there I spent six hours in Wireshark during a data center move, and the problem turned out to be the switching. Then I ran technical operations at MFG.com, which Jeff Bezos backed.</p>
+        <p class="more"><a href="https://www.techtarget.com/contributor/Jonah-Kowall">My TechTarget bio</a><a href="https://www.techmonitor.ai/?p=98691">Content Advisor in 1998</a><a href="https://uplandsoftware.com/powersteering/">PowerSteering</a><a href="https://www.finextra.com/newsarticle/11069/thomson-buys-corporate-communications-broadcast-network">Thomson buys CCBN</a><a href="https://en.wikipedia.org/wiki/MFG.com">About MFG.com</a><a href="https://www.dash0.com/podcast/2-shortcutting-your-troubleshooting-ai-llms-and-otel-with-jonah-kowall">The Wireshark story</a></p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="source" class="bench" data-day="0.7" data-label="Night">
+  <div class="in head"><h2>Open source</h2><p>I've worked in open source since I was committing code to FreeBSD in the late 1990s. These are the three projects I work on now.<span class="drag"> Drag a logo to turn it.</span></p></div>
+  <div class="row">
+    <article><div class="turn" data-turn="source-0"><img src="img/turn/source-0-08.webp" width="640" height="800" loading="lazy" alt="The Jaeger logo in 3D, a gopher in a hunter's hat following a set of tracks."></div>
+      <div class="about"><h3><a href="https://www.jaegertracing.io/">Jaeger</a></h3><p class="role">Maintainer</p><p>Jaeger follows one request through every service it touches, so you can see which step was slow. I work on the platform and the web interface, review pull requests, and help decide what goes into each release. Version 2 is built on the OpenTelemetry Collector.</p><p class="more"><a href="https://github.com/jaegertracing/jaeger">Code</a><a href="https://thenewstack.io/jaeger-v2-ai-observability/">Jaeger v2 and AI</a></p></div></article>
+    <article><div class="turn" data-turn="source-1"><img src="img/turn/source-1-08.webp" width="640" height="800" loading="lazy" alt="The OpenSearch logo in 3D, a lens made of two blue curves."></div>
+      <div class="about"><h3><a href="https://opensearch.org/">OpenSearch</a></h3><p class="role">Founding team and Technical Steering Committee</p><p>OpenSearch does search and analytics on very large amounts of data. It started in 2021 as a fork of Elasticsearch, after Elasticsearch moved off its open source license, and now it's part of the Linux Foundation. I gave the opening keynote at OpenSearchCon in 2022.</p><p class="more"><a href="https://github.com/opensearch-project/OpenSearch">Code</a><a href="https://opensearch.org/technical-steering-committee/">Steering committee</a><a href="https://www.youtube.com/watch?v=nmmZlCkUd3o">Keynote video</a></p></div></article>
+    <article><div class="turn" data-turn="source-2"><img src="img/turn/source-2-08.webp" width="640" height="800" loading="lazy" alt="The OpenTelemetry logo in 3D, a yellow and blue telescope."></div>
+      <div class="about"><h3><a href="https://opentelemetry.io/">OpenTelemetry</a></h3><p class="role">Contributor since the early days</p><p>I got involved at the start, when the work was on trace context, which lets agents from different vendors follow the same request. The Collector takes in traces, metrics, and logs and sends them wherever you want, so you can switch tools without instrumenting your code again.</p><p class="more"><a href="https://github.com/open-telemetry/opentelemetry-collector">Collector code</a><a href="https://www.dash0.com/podcast/2-shortcutting-your-troubleshooting-ai-llms-and-otel-with-jonah-kowall">Podcast</a></p></div></article>
+  </div>
+  <!--activity-->
+  <div class="in talks">
+    <figure><a href="https://www.instagram.com/jkowall/p/DfsGmV7lbdk/"><img src="img/photo/booth-841.webp" width="841" height="841" loading="lazy" alt="The Jaeger booth at KubeCon, with traces on a big screen under the Jaeger sign."></a><figcaption>The Jaeger booth at KubeCon in Salt Lake City, November 2026</figcaption></figure>
+    <div class="works">
+      <h3 id="talks-title">Talks and writing</h3>
+      <form class="find" role="search" aria-labelledby="talks-title" hidden>
+        <label for="talks-q">Search by title, place, or year</label>
+        <input id="talks-q" type="search" autocomplete="off" enterkeyhint="search">
+        <div class="kinds" role="group" aria-label="Show only">
+          <button type="button" aria-pressed="true" data-kinds="">Everything</button>
+          <button type="button" aria-pressed="false" data-kinds="talk">Talks</button>
+          <button type="button" aria-pressed="false" data-kinds="article">Articles</button>
+          <button type="button" aria-pressed="false" data-kinds="podcast interview">Podcasts and interviews</button>
+        </div>
+        <p class="count small" role="status"></p>
+      </form>
+      <ul>
+<!--talks-->
+      </ul>
+      <details><summary>Show all <!--talks-total--></summary>
+      <ul>
+<!--talks-rest-->
+      </ul>
+      </details>
+      <button type="button" class="act quiet all" hidden></button>
+      <p class="more"><a href="https://thenewstack.io/author/jonahkowall/">More on The New Stack</a><a href="https://techmm.blogspot.com/">My old blog</a><a href="https://github.com/jkowall">GitHub</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="apps" class="bench" data-day="0.76" data-label="Night">
+  <div class="in head"><h2>My dive apps</h2><p>I wrote these because I wasn't happy with the ones on the market. All three are open source, and the web versions are free.</p></div>
+  <div class="row">
+    <article><div class="turn" data-turn="apps-0"><img src="img/turn/apps-0-08.webp" width="640" height="800" loading="lazy" alt="The Barefoot Blender badge as an enamel and gold medal."></div>
+      <div class="about"><h3><a href="https://trimix-blender.com/">Barefoot Blender</a></h3><p class="role">Version 1.6.2, on the web and the App Store</p><p>Works out nitrox and trimix fills for divers and fill stations, including what to bleed down, what to top off, and what the fill costs.</p><p class="more"><a href="https://trimix-blender.com/">Open it</a><a href="https://apps.apple.com/us/app/barefoot-blender/id6773279505">App Store</a><a href="https://github.com/jkowall/Barefoot-Blender">Code</a></p></div></article>
+    <article><div class="turn" data-turn="apps-1"><img src="img/turn/apps-1-08.webp" width="640" height="800" loading="lazy" alt="The Barefoot Planner badge as an enamel and gold medal."></div>
+      <div class="about"><h3><a href="https://planner.barefootdive.app/">Barefoot Planner</a></h3><p class="role">Version 0.9.0, on the web, not in the app stores yet</p><p>Plans open-circuit and rebreather dives, including bailout, gas use, and reserves. Cave planning is in there too, but it's still experimental.</p><p class="more"><a href="https://planner.barefootdive.app/">Open it</a><a href="https://github.com/jkowall/Barefoot-Planner">Code</a></p></div></article>
+    <article><div class="turn" data-turn="apps-2"><img src="img/turn/apps-2-08.webp" width="640" height="800" loading="lazy" alt="The Barefoot Choptima badge as an enamel and gold medal."></div>
+      <div class="about"><h3><a href="https://choptima.barefootdive.app/">Barefoot Choptima</a></h3><p class="role">Version 0.2.0, on the web, still early</p><p>A build and preflight checklist for the Dive Rite O2ptima CM chest-mount rebreather. The 3D rebreather on this page comes from it.</p><p class="more"><a href="https://choptima.barefootdive.app/">Open it</a><a href="https://github.com/jkowall/Barefoot-Choptima">Code</a></p></div></article>
+  </div>
+  <p class="in small">Barefoot Choptima is not affiliated with or endorsed by Dive Rite; the manufacturer's current checklist is authoritative.</p>
+</section>
+
+<section id="experiment" class="bench" data-day="0.8" data-label="Night">
+  <div class="in lab">
+    <figure class="compare">
+      <div class="was"><img src="img/tool/boxfish-before.webp" width="960" height="960" loading="lazy" alt="A yellow boxfish in hazy green water."><span>Before</span></div>
+      <div class="now"><img src="img/tool/boxfish-after.webp" width="960" height="960" loading="lazy" alt="The same boxfish after the tool, a deeper yellow with pink coral behind it."><span>After</span></div>
+    </figure>
+    <div>
+      <h2>An experiment with photo color</h2>
+      <p>Water absorbs red light first, so photos come out blue and green unless you bring a light. I'm working on <a href="https://github.com/jkowall/underwater-photo-processing">a tool that corrects the color</a> afterward. It only reads one kind of Nikon file so far, so treat it as an experiment.</p>
+      <p>Before is my finished photo. After is what the tool made from it.</p>
+      <p class="hint">Drag the line to compare.</p>
+      <div class="picks" role="group" aria-label="Choose a photo">
+        <button aria-pressed="true" data-photo="boxfish" data-was="A yellow boxfish in hazy green water." data-now="The same boxfish after the tool, a deeper yellow with pink coral behind it."><img src="img/tool/boxfish-s.webp" width="96" height="96" alt="Yellow boxfish"></button>
+        <button aria-pressed="false" data-photo="frogfish" data-was="A frogfish's wide mouth, almost all green." data-now="The same frogfish after the tool, with pink, white and yellow skin."><img src="img/tool/frogfish-s.webp" width="96" height="96" alt="Frogfish"></button>
+        <button aria-pressed="false" data-photo="hawkfish" data-was="A longnose hawkfish with pale orange stripes over coral." data-now="The same hawkfish after the tool, with strong red stripes."><img src="img/tool/hawkfish-s.webp" width="96" height="96" alt="Longnose hawkfish"></button>
+        <button aria-pressed="false" data-photo="nudibranch" data-was="A striped white nudibranch with a green edge, on a dull red sponge." data-now="The same nudibranch after the tool, with a clean white body and an orange edge."><img src="img/tool/nudibranch-s.webp" width="96" height="96" alt="Nudibranch"></button>
+      </div>
+      <p class="small">The boxfish, frogfish and hawkfish use the tool's "vivid" setting, with no edits by hand. It can only estimate the red that was lost.</p>
+    </div>
+  </div>
+</section>
+
+<section id="travel" class="scene globe" data-day="0.86" data-label="Late">
+  <img class="still" src="img/globe.webp" loading="lazy" alt="The Earth at night, with a light on each place Jonah has been.">
+  <canvas aria-hidden="true"></canvas>
+  <p class="spot" aria-hidden="true" hidden></p>
+  <div class="words">
+    <h2>Where I've been</h2>
+    <p class="intro">I've flown about 1.6 million miles since 2012, for work and for diving. Each light is a place I've been, and the orange ones are dive trips. Pick one and I'll tell you about it.</p>
+    <div class="card" aria-live="polite" hidden></div>
+    <div class="tools"><button class="act" data-random>Pick one for me</button><button class="act quiet" popovertarget="places">All <!--count--> places</button></div>
+  </div>
+  <div id="places" popover aria-label="Places"><div class="bar"><h3>All <!--count--> places</h3><div class="find"><input type="search" placeholder="Find a place" aria-label="Find a place"><label><input type="checkbox"> Dive trips only</label></div><button class="act quiet" popovertarget="places" popovertargetaction="hide">Close</button></div><ul class="list"><!--places--></ul><p class="none" hidden>No places match.</p></div>
+</section>
+
+<section id="wildlife" class="scene dawn" data-day="1" data-label="Dawn">
+  <img class="still" src="img/feather.jpg" loading="lazy" alt="A single brown feather on a wooden dock in early sun.">
+  <canvas aria-hidden="true"></canvas>
+  <div class="words">
+    <h2>Volunteering with wildlife</h2>
+    <p>I do IT for the <a href="https://www.southfloridawildlifecenter.org/">South Florida Wildlife Center</a>, a wildlife hospital in Fort Lauderdale, and I'm a supporter. Before that I volunteered at <a href="https://www.pelicanharbor.org/">Pelican Harbor Seabird Station</a>, first with the animals and later on the network and the pelican cam.</p>
+    <p>In August 2026 I spent a night on the beach with the sea turtle volunteers at S.T.O.P., <a href="https://www.instagram.com/jkowall/p/DbxpMOOEbwV/">rescuing baby loggerheads</a>. I've also gone out on reef cleanups in Pompano Beach, where we sent up <a href="https://www.youtube.com/watch?v=g4zmWFvy0nE">a huge ball of fishing line</a>.</p>
+  </div>
+  <div class="prints">
+    <figure><img src="img/photo/owls.webp" width="760" height="932" loading="lazy" alt="Three small brown screech owls sitting close together on a perch."><figcaption>Screech owls at Pelican Harbor in 2018</figcaption></figure>
+    <figure><a href="https://www.instagram.com/jkowall/p/B6nuPqgAIFk/"><img src="img/photo/bruce.webp" width="760" height="932" loading="lazy" alt="A Virginia opossum with a white face looking up at the camera."></a><figcaption>Bruce, a resident at Pelican Harbor in 2019</figcaption></figure>
+  </div>
+</section>
+</main>
+
+<footer id="contact" data-day="1" data-label="Dawn">
+  <div class="in">
+    <h2><a href="mailto:jkowall@kowall.net">jkowall@kowall.net</a></h2>
+    <p class="links"><a href="https://github.com/jkowall">GitHub</a><a href="https://linkedin.com/in/jkowall">LinkedIn</a><a href="https://x.com/jkowall">X</a><a href="https://www.instagram.com/jkowall/">Instagram</a><a href="https://www.youtube.com/@jkowall">YouTube</a></p>
+    <p class="small">The reef, deck, tanks, logos, medals, and dock are computer rendered. The animals and places are my photos unless there's a credit. Earth imagery by NASA. The Jaeger, OpenSearch, and OpenTelemetry names and logos are trademarks of The Linux Foundation and LF Projects.</p>
+  </div>
+</footer>
+<script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+// node build.mjs: writes the finished static site to dist/.
+import { createHash } from "node:crypto";
+import fs from "node:fs";
+import { build, transform } from "esbuild";
+import { render } from "./activity/render.mjs";
+import { items } from "./talks/talks.mjs";
+
+process.chdir(import.meta.dirname);
+const read = (file) => fs.readFileSync(file, "utf8");
+const escapes = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" };
+const safe = (text) => String(text).replace(/[&<>"]/g, (c) => escapes[c]);
+
+fs.rmSync("dist", { recursive: true, force: true });
+fs.cpSync("public", "dist", { recursive: true });
+
+await build({
+  entryPoints: ["src/main.js", "src/bailout.js"],
+  outdir: "dist",
+  bundle: true,
+  splitting: true,
+  format: "esm",
+  target: "es2022",
+  minify: true,
+  legalComments: "linked",
+  logLevel: "warning",
+});
+fs.writeFileSync("dist/style.css", (await transform(read("src/style.css"), { loader: "css", minify: true })).code);
+
+// Totals from the dive log, wherever the page or a place says <!--dives-->, <!--rebreather-->, or <!--since-->.
+const log = JSON.parse(read("src/dives.json"));
+const withDives = (text) =>
+  text
+    .replaceAll("<!--dives-->", log.dives)
+    .replaceAll("<!--rebreather-->", log.rebreather)
+    .replaceAll("<!--since-->", log.since);
+
+const compare = new Intl.Collator("en").compare;
+const places = JSON.parse(withDives(read("src/places.json"))).sort(
+  (a, b) => compare(a.country, b.country) || compare(a.name, b.name),
+);
+const place = (p) => {
+  const photo = p.photo ? ` data-photo="${p.photo}" data-alt="${safe(p.alt)}"` : "";
+  return (
+    `<li data-at="${p.lat},${p.lon}"${p.dive ? " data-dive" : ""}${photo}>` +
+    `<button type="button" data-fly>${safe(p.name)}</button><span>${safe(p.country)}</span>` +
+    `<p>${safe(p.text)}</p><a href="${safe(p.url)}">${safe(p.label)}</a></li>`
+  );
+};
+
+const talks = items(JSON.parse(read("talks/talks.json")));
+const page = read("src/index.html")
+  .replaceAll("<!--count-->", places.length)
+  .replace("<!--places-->", () => places.map(place).join(""))
+  .replace("<!--talks-->", () => talks.first)
+  .replace("<!--talks-rest-->", () => talks.rest)
+  .replaceAll("<!--talks-total-->", talks.total)
+  .replace("<!--activity-->", () => render(JSON.parse(read("activity/activity.json"))));
+fs.writeFileSync("dist/index.html", withDives(page));
+fs.copyFileSync("src/404.html", "dist/404.html");
+
+// The content security policy allows inline scripts by their hash, so it always matches the page.
+const inline = [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(
+  ([, code]) => `'sha256-${createHash("sha256").update(code).digest("base64")}'`,
+);
+fs.writeFileSync("dist/_headers", read("public/_headers").replace("<script-hashes>", inline.join(" ")));
