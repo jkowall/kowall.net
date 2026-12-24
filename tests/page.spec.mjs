@@ -76,7 +76,9 @@ test("the menu works on a phone, and closes when a section is picked", async ({ 
 test("sends the security headers, for this host only", async ({ request }) => {
   const headers = (await request.get("/")).headers();
   expect(headers["content-security-policy"]).toContain("default-src 'none'");
-  expect(headers["content-security-policy"]).toMatch(/script-src 'self' 'sha256-[\w+/=]+';/);
+  expect(headers["content-security-policy"]).toMatch(
+    /script-src 'self' 'sha256-[\w+/=]+' https:\/\/static\.cloudflareinsights\.com;/,
+  );
   expect(headers["x-content-type-options"]).toBe("nosniff");
   expect(headers["strict-transport-security"]).toBe("max-age=31536000");
 });

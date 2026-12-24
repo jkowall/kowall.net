@@ -30,7 +30,7 @@ npm start
 - Plain HTML, CSS, and JavaScript, without a site framework. `build.mjs` puts the data into the page and bundles the scripts with esbuild.
 - three.js draws the rebreather and the globe. The other scenes are pictures rendered in Blender, which small WebGL shaders bring to life.
 - Everything can be read without JavaScript, without 3D, and with motion turned off.
-- It makes no requests to other sites and sets no cookies.
+- It sets no cookies. The only thing it loads from another site is the script that Cloudflare adds to count visitors.
 
 ## Check it
 
