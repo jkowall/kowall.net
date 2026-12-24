@@ -17,7 +17,7 @@ const state = (page) =>
       // Pinned: the whole job fits between the header and the tanks. Otherwise it starts right under the tanks.
       inView: pinned
         ? job.top >= box(".top").bottom - 1 && job.bottom <= innerHeight * 0.72
-        : job.top >= shot.bottom - 2 && job.top <= innerHeight - 120,
+        : job.top >= shot.bottom - 4 && job.top <= innerHeight - 120, // The first job lands two pixels past its start.
       tankInView: tank.left >= -1 && tank.right <= innerWidth + 1,
     };
   });

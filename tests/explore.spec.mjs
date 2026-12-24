@@ -53,6 +53,8 @@ for (const size of [DESKTOP, PHONE])
   test(`the "?" shows where the octopus hides at ${size.width} by ${size.height}`, async ({ page }) => {
     await page.setViewportSize(size);
     const problems = await visit(page);
+    const drawn = await page.evaluate(() => !!document.createElement("canvas").getContext("webgl2"));
+    test.skip(!drawn, "This browser can't draw the reef here, so there is no octopus.");
     const ask = page.getByRole("button", { name: "Where is the octopus?" }),
       note = page.locator("#clue"),
       circle = page.locator(".clue i");
