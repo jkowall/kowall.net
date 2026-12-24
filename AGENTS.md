@@ -58,5 +58,5 @@ The sections, in order: `#home` (reef), `#diving` (with `#conditions`, the water
 
 ## Boundaries
 
-- Changes go through a pull request, and Jonah merges it. Cloudflare deploys every push to `main`. The only commits made straight to `main` are the weekly Jaeger counts.
+- Changes go through a pull request. Jonah merges it, or tells you to. Cloudflare deploys every push to `main`. The only commits made straight to `main` are the weekly Jaeger counts.
 - Launching at kowall.net, changing DNS, and changing Cloudflare settings each need Jonah's yes.
