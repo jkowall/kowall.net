@@ -36,5 +36,5 @@ for (let year = FIRST; year <= new Date().getUTCFullYear(); year++) {
 }
 const discussed = await count(`is:issue org:opensearch-project commenter:${USER} -author:${USER}`);
 if (!discussed || !years.some((y) => y.reviewed)) throw new Error("GitHub returned nothing.");
-fs.writeFileSync(FILE, JSON.stringify({ jaeger: years, opensearch: { discussed } }, null, 1) + "\n");
+fs.writeFileSync(FILE, JSON.stringify({ jaeger: years, opensearch: { discussed } }, null, 2) + "\n");
 console.log("Updated activity.json.");

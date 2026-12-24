@@ -298,6 +298,7 @@ export async function deck(section) {
     },
     2,
   );
+  plate.loading = "eager"; // It is lazy until now, so the first screen does not wait for it.
   plate.hidden = false;
   await plate.decode().catch(() => {});
   await renderer.compileAsync(scene, camera);
@@ -342,7 +343,7 @@ void main(){
   vec3 c=back(p+bend);c*=1.+drop*(.35*smoothstep(-.2,.5,-f.y/max(size,.02))-.30*smoothstep(.55,1.,length(f)/max(size,.02)));c+=drop*smoothstep(.20,.0,length(f/max(size,.02)+vec2(.35,.42)))*.8;
   o=vec4(c,max(drop,sheet*.92*smoothstep(-.10,-.02,d)));}`,
   );
-  const image = await texture(gl, 0, "img/deck.jpg", "uA", set);
+  const image = await texture(gl, 0, "img/deck.webp", "uA", set);
   gl.disable(gl.BLEND);
   let lit = 1,
     x = 0;

@@ -111,7 +111,7 @@ let down = 0;
 plate(
   hero,
   "reef",
-  { uA: "img/reef.jpg", uB: "img/reef-lit.jpg", uD: "img/reef-depth.jpg", uC: "img/octopus.webp" },
+  { uA: "img/reef.webp", uB: "img/reef-lit.webp", uD: "img/reef-depth.jpg", uC: "img/octopus.webp" },
   (v, t, dt) => {
     v.focus = v.wide ? [0.5, 0.55] : [0.69, 1];
     v.slack = v.wide ? 1.03 : 1.24;
@@ -405,7 +405,7 @@ const dawn = $("#wildlife"),
   by = pointer(dawn);
 soon(dawn, async () => {
   let lit = 0;
-  site.dawn = await plate(dawn, "dawn", { uA: "img/feather.jpg" }, (v, t, dt) => {
+  site.dawn = await plate(dawn, "dawn", { uA: "img/feather.webp" }, (v, t, dt) => {
     const top = dawn.getBoundingClientRect().top / innerHeight;
     lit = calm.matches ? 1 : ease(lit, clamp(1.05 - top * 1.15, 0, 1), dt, 3);
     v.lit = lit;
