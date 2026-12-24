@@ -3,7 +3,11 @@
   "name": "kowall-net",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
-  // No kowall.net address here until the launch: a deploy that lists a domain takes it over at once.
+  // A domain belongs to one Worker at a time. A rule in Cloudflare sends www and plain http to https://kowall.net.
+  "routes": [
+    { "pattern": "kowall.net", "custom_domain": true },
+    { "pattern": "www.kowall.net", "custom_domain": true },
+  ],
   "workers_dev": true,
   "preview_urls": true,
   // Workers Builds makes a preview of each pull request, and its command needs this block.

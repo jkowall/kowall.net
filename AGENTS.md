@@ -44,7 +44,7 @@ The sections, in order: `#home` (reef), `#diving` (with `#conditions`, the water
 
 - Nothing on the page may ask another site for anything. The content security policy in `public/_headers` blocks it. `build.mjs` fills in the hash of the inline script.
 - Never add `includeSubDomains` or `preload` to the HSTS header. Other kowall.net names don't belong to this site.
-- `wrangler.jsonc` has no kowall.net address until the launch, because a deploy that lists a domain takes it over at once.
+- A deploy takes over every domain that `wrangler.jsonc` lists, so list only kowall.net and www. A redirect rule in Cloudflare, "Website: www and http go to https://kowall.net", sends www there. Other kowall.net names belong to other projects.
 - `src/rig.js` is generated from jkowall/Barefoot-Choptima by `scripts/rig.mjs`. Change the model there.
 - `three` is pinned. Look at the rebreather and the globe before you accept a new version.
 - Every scene needs a still picture that says the same thing, for visitors without 3D or with motion turned off.
@@ -59,4 +59,4 @@ The sections, in order: `#home` (reef), `#diving` (with `#conditions`, the water
 ## Boundaries
 
 - Changes go through a pull request. Jonah merges it, or tells you to. Cloudflare deploys every push to `main`. The only commits made straight to `main` are the weekly Jaeger counts.
-- Launching at kowall.net, changing DNS, and changing Cloudflare settings each need Jonah's yes.
+- Changing DNS and changing Cloudflare settings each need Jonah's yes.
