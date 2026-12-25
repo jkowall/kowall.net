@@ -67,10 +67,20 @@ test("the liveaboards are listed with their boats", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Roatan Aggressor" })).toHaveCount(2);
 });
 
-test("the 3D parts start, and a year turns the globe to where I was", async ({ page }) => {
+test("the 3D parts start, or the flat maps stay, and a year turns the globe to where I was", async ({ page }) => {
   const problems = await visit(page, "/dives");
-  await expect(page.locator("html")).toHaveClass(/deep/);
   const earth = page.locator(".earth");
+  // GitHub's Firefox has no WebGL. There, the still pictures and the flat maps have to stay.
+  if (!(await page.evaluate(() => !!document.createElement("canvas").getContext("webgl2")))) {
+    await expect(earth.locator("svg")).toBeVisible();
+    await expect(earth).not.toHaveClass(/tall|live/);
+    await expect(page.locator("html")).not.toHaveClass(/deep/);
+    await page.getByRole("link", { name: "Florida", exact: true }).click();
+    await expect(page.locator(".coast svg")).toBeVisible();
+    expect(problems).toEqual([]);
+    return;
+  }
+  await expect(page.locator("html")).toHaveClass(/deep/);
   await earth.scrollIntoViewIfNeeded();
   await expect(earth).toHaveClass(/live/);
   await page
