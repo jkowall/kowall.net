@@ -80,6 +80,7 @@ for (const page of ["dist/index.html", "dist/404.html", "dist/dives.html"]) {
   const html = read(page);
   const own = idsOf(page);
   const home = idsOf("dist/index.html");
+  const log = idsOf("dist/dives.html");
   const sets = [...html.matchAll(/\ssrcset="([^"]*)"/g)].flatMap(([, set]) =>
     set.split(", ").map((one) => one.split(" ")[0]),
   );
@@ -89,7 +90,8 @@ for (const page of ["dist/index.html", "dist/404.html", "dist/dives.html"]) {
     // Cloudflare serves dives.html at /dives.
     if (file && file !== "/" && ![file, `${file}.html`].some((name) => fs.existsSync(path.join("dist", name))))
       problems.push(`${page} points to ${address}, which isn't there`);
-    if (anchor && !(file ? home : own).has(anchor)) problems.push(`${page} points to ${address}, which isn't there`);
+    if (anchor && !(file === "/dives" ? log : file ? home : own).has(anchor))
+      problems.push(`${page} points to ${address}, which isn't there`);
   }
   for (const [tag] of html.matchAll(/<img\b[^>]*>/g))
     if (!/\salt="/.test(tag)) problems.push(`${page} has a picture without alt text: ${tag.slice(0, 90)}`);

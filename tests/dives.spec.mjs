@@ -1,59 +1,97 @@
 import { expect, test } from "@playwright/test";
 import { DESKTOP, PHONE, expectNoSidewaysScroll, visit } from "./site.mjs";
 
-for (const size of [DESKTOP, { width: 768, height: 1024 }, PHONE, { width: 320, height: 640 }])
+/** The names on a map that leave it, or that touch another name. */
+const crowded = (map) =>
+  map.evaluate((map) => {
+    const edge = map.getBoundingClientRect();
+    const names = [...map.querySelectorAll("li span")]
+      .map((el) => [el.textContent, el.getBoundingClientRect()])
+      .filter(([, r]) => r.width > 0);
+    const out = names.filter(([, r]) => r.left < edge.left || r.right > edge.right || r.bottom > edge.bottom);
+    const touch = (a, b) => a.top < b.bottom && b.top < a.bottom && a.left < b.right && b.left < a.right;
+    const touching = names.filter(([, a], i) => names.some(([, b], j) => j > i && touch(a, b)));
+    return [...out, ...touching].map(([name]) => name);
+  });
+
+for (const size of [
+  DESKTOP,
+  { width: 1160, height: 760 },
+  { width: 768, height: 1024 },
+  PHONE,
+  { width: 320, height: 640 },
+])
   test(`the dives page fits at ${size.width} by ${size.height}`, async ({ page }) => {
     await page.setViewportSize(size);
     const problems = await visit(page, "/dives");
-    await expect(page.locator("h1")).toHaveText("My Florida dives");
+    await expect(page.locator("h1")).toHaveText("My dives");
+    await expect(page.locator("#florida")).toBeHidden();
     await expectNoSidewaysScroll(page);
-    // Every name stays on the map, and no two names touch.
-    const crowded = await page.locator(".coast").evaluate((map) => {
-      const edge = map.getBoundingClientRect();
-      const names = [...map.querySelectorAll("li span")].map((el) => [el.textContent, el.getBoundingClientRect()]);
-      const out = names.filter(([, r]) => r.right > edge.right || r.bottom > edge.bottom);
-      const touching = names.filter(([, a], i) =>
-        names.some(([, b], j) => j > i && a.top < b.bottom && b.top < a.bottom),
-      );
-      return [...out, ...touching].map(([name]) => name);
-    });
-    expect(crowded).toEqual([]);
+    expect(await crowded(page.locator(".earth"))).toEqual([]);
+    await page.getByRole("link", { name: "Florida", exact: true }).click();
+    await expect(page.locator("#worldwide")).toBeHidden();
+    await expectNoSidewaysScroll(page);
+    expect(await crowded(page.locator(".coast"))).toEqual([]);
     expect(problems).toEqual([]);
   });
 
-test("the home page leads to the dives page, and back", async ({ page }) => {
+test("the home page leads to the Florida dives, and back", async ({ page }) => {
   await visit(page);
   await page.getByRole("link", { name: /dives in Florida/ }).click();
-  await expect(page).toHaveURL("/dives");
+  await expect(page).toHaveURL("/dives#florida");
+  await expect(page.locator("#florida")).toBeVisible();
+  await expect(page.locator("#worldwide")).toBeHidden();
   await page.getByRole("link", { name: "Back to diving" }).click();
   await expect(page).toHaveURL("/#diving");
 });
 
-test("a year changes the map, and choosing it again brings all years back", async ({ page }) => {
+test("the switch keeps the address, and the back button works", async ({ page }) => {
   await visit(page, "/dives");
-  const miami = page.locator(".coast li", { hasText: "Miami" });
-  const year = page.getByRole("button", { name: /^2024: / });
+  const florida = page.getByRole("link", { name: "Florida", exact: true });
+  await expect(page.getByRole("link", { name: "Worldwide" })).toHaveAttribute("aria-current");
+  await florida.click();
+  await expect(page).toHaveURL("/dives#florida");
+  await expect(florida).toHaveAttribute("aria-current");
+  await page.goBack();
+  await expect(page.locator("#worldwide")).toBeVisible();
+  await expect(page.locator("#florida")).toBeHidden();
+});
+
+test("a year changes the places, and choosing it again brings all years back", async ({ page }) => {
+  await visit(page, "/dives#florida");
+  const view = page.locator("#florida");
+  const miami = view.locator(".coast li", { hasText: "Miami" });
+  const year = view.getByRole("button", { name: /^2024: / });
   await expect(miami).toHaveText("37 Miami");
   await year.click();
   await expect(miami).toHaveText("7 Miami");
-  await expect(page.locator(".when")).toHaveText("in 2024");
+  await expect(view.locator(".when")).toHaveText("in 2024");
   await expect(year).toHaveAttribute("aria-pressed", "true");
-  await page.getByRole("button", { name: /^2026: / }).click();
+  await view.getByRole("button", { name: /^2026: / }).click();
   await expect(miami).toHaveClass("none");
-  await page.getByRole("button", { name: "Show all years" }).click();
+  await view.getByRole("button", { name: "Show all years" }).click();
   await expect(miami).toHaveText("37 Miami");
   await year.click();
   await year.click();
-  await expect(page.locator(".when")).toHaveText("");
+  await expect(view.locator(".when")).toHaveText("");
+
+  await page.getByRole("link", { name: "Worldwide" }).click();
+  await page
+    .locator("#worldwide")
+    .getByRole("button", { name: /^2024: / })
+    .click();
+  await expect(page.locator(".ranks li", { hasText: "Palau" })).toHaveText("Palau29");
+  await expect(page.locator(".ranks li", { hasText: "Egypt" })).toHaveText("Egypt0");
 });
 
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
-  test("the dives page still has the chart, the map, and the table", async ({ page }) => {
+  test("the dives page shows both views in full", async ({ page }) => {
     await page.goto("/dives");
-    await expect(page.locator(".columns li")).toHaveCount(7);
+    await expect(page.locator(".columns li")).toHaveCount(14);
+    await expect(page.locator(".ranks li", { hasText: "Palau" })).toBeVisible();
     await expect(page.getByText("104 Palm Beach")).toBeVisible();
-    await expect(page.locator("tfoot")).toContainText("All of Florida");
-    await expect(page.locator(".log .tools")).toBeHidden();
+    await expect(page.locator("tfoot").last()).toContainText("All of Florida");
+    await expect(page.locator(".log .tools").first()).toBeHidden();
   });
 });

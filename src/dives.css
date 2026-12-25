@@ -5,6 +5,29 @@
 .log main {
   padding: 130px 0 90px;
 }
+.view {
+  padding-top: 40px;
+}
+.views {
+  display: flex;
+  gap: 8px;
+  margin-top: 26px;
+}
+.views a {
+  padding: 9px 18px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px #ffffff59;
+  font-weight: 620;
+  text-decoration: none;
+}
+.views a:hover {
+  background: #ffffff1a;
+}
+.views [aria-current] {
+  background: var(--paper);
+  color: #0a2029;
+  box-shadow: none;
+}
 .back {
   padding: 8px 0;
   font-weight: 540;
@@ -13,11 +36,14 @@
   font-size: clamp(46px, 7vw, 100px);
 }
 .log h2 {
-  font-size: clamp(28px, 3vw, 42px);
+  font-size: clamp(32px, 4vw, 56px);
 }
-.intro p {
-  margin-top: 22px;
-  max-width: 58ch;
+.log h3 {
+  font-size: clamp(24px, 2.3vw, 32px);
+}
+.lead {
+  margin-top: 16px;
+  max-width: 60ch;
 }
 .log .small {
   margin-top: 16px;
@@ -27,7 +53,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(48px, 6vw, 96px);
-  margin: clamp(50px, 6vw, 90px) 0;
+  margin: clamp(40px, 4.5vw, 64px) 0;
 }
 .log .loop {
   --mark: var(--buoy);
@@ -38,6 +64,10 @@
 .log .key {
   margin-top: 14px;
   font-size: 15px;
+}
+
+.log .source {
+  max-width: none;
 }
 
 /* The chart */
@@ -157,6 +187,96 @@
   opacity: 0;
 }
 
+/* The world: a map across the page, and a list of places next to the chart */
+.earth {
+  position: relative;
+  aspect-ratio: 1160/320;
+  margin-top: 34px;
+  border-radius: 4px;
+  background: #042a38;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.earth svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: #35606a;
+}
+.earth li {
+  position: absolute;
+  --d: max(7px, var(--size) * 4.4cqw);
+}
+.earth i {
+  position: absolute;
+  width: var(--d);
+  height: var(--d);
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: #f6f2e9d9;
+  box-shadow: 0 0 0 1.5px #042a38;
+}
+.earth span {
+  position: absolute;
+  width: max-content;
+  font-size: 14px;
+  line-height: 1.1;
+  text-shadow: 0 0 4px #042a38;
+}
+.earth .right span {
+  left: calc(var(--d) / 2 + 5px);
+  translate: 0 -50%;
+}
+.earth .left span {
+  right: calc(var(--d) / 2 + 5px);
+  translate: 0 -50%;
+}
+.earth .high span {
+  translate: 0 -85%;
+}
+.earth .low span {
+  translate: 0 -15%;
+}
+.earth .above span {
+  bottom: calc(var(--d) / 2 + 3px);
+  translate: -50% 0;
+}
+.earth .below span {
+  top: calc(var(--d) / 2 + 3px);
+  translate: -50% 0;
+}
+.earth .none {
+  opacity: 0;
+}
+.earth li,
+.earth :is(i, span) {
+  transition: 0.35s;
+}
+.ranks {
+  margin-top: 18px;
+}
+.ranks li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 7px 0;
+  border-top: 1px solid #ffffff2b;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+.ranks i {
+  grid-column: 1/3;
+  height: 4px;
+  margin-top: 4px;
+  width: calc(var(--size) * var(--size) * 100%);
+  border-radius: 0 2px 2px 0;
+  background: #f6f2e9d9;
+  transition: width 0.35s;
+}
+.ranks .none {
+  color: #a9c3c8;
+}
+
 /* The table */
 .wide {
   margin-top: 18px;
@@ -188,6 +308,15 @@
   font-weight: 640;
 }
 
+/* Below this width the names in Central America would touch. The list has them all. */
+@media (max-width: 1150px) {
+  .earth span {
+    display: none;
+  }
+  .earth li {
+    --d: max(5px, var(--size) * 7cqw);
+  }
+}
 @media (max-width: 860px) {
   .log main {
     padding-top: 100px;
@@ -211,6 +340,8 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .coast :is(i, span),
+  .earth :is(li, i, span),
+  .ranks i,
   .columns i {
     transition: none;
   }
@@ -218,6 +349,8 @@
 @media (forced-colors: active) {
   .columns i,
   .coast i,
+  .earth i,
+  .ranks i,
   .key b::before {
     forced-color-adjust: none;
   }

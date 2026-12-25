@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>My Florida dives by year | Jonah Kowall</title>
-<meta name="description" content="Jonah Kowall's <!--dives--> logged dives in Florida since <!--since-->, by year and by area, with the share on a rebreather.">
-<meta property="og:title" content="My Florida dives by year">
-<meta property="og:description" content="<!--dives--> logged dives in Florida since <!--since-->, by year and by area.">
+<title>My dives by year | Jonah Kowall</title>
+<meta name="description" content="Jonah Kowall's <!--world-dives--> logged dives around the world since <!--since-->, <!--dives--> of them in Florida, by year and by place.">
+<meta property="og:title" content="My dives by year">
+<meta property="og:description" content="<!--world-dives--> logged dives around the world since <!--since-->, <!--dives--> of them in Florida.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kowall.net/dives">
 <meta name="theme-color" content="#04303f">
@@ -18,34 +18,61 @@
 <link rel="stylesheet" href="/dives.css">
 </head>
 <body class="log">
-<a class="skip" href="#years">Skip to the content</a>
+<a class="skip" href="#worldwide">Skip to the content</a>
 <header class="top"><a class="me" href="/">Jonah Kowall</a><a class="back" href="/#diving">Back to diving</a></header>
-<main class="in">
-  <div class="intro">
-    <h1>My Florida dives</h1>
-    <p>I've logged <!--dives--> dives in Florida since <!--since-->, on <!--days--> days. That adds up to about <!--hours--> hours underwater. I switched to a <a href="/#rebreather">rebreather</a> in 2025, and I've done <!--rebreather--> of these dives on it.</p>
+<main>
+  <div class="in intro">
+    <h1>My dives</h1>
+    <nav class="views" aria-label="Which dives"><a href="#worldwide">Worldwide</a><a href="#florida">Florida</a></nav>
   </div>
-  <div class="both">
-    <section id="years" aria-labelledby="by-year">
-      <h2 id="by-year">By year</h2>
-      <p class="key" aria-hidden="true"><b class="loop">Rebreather</b><b class="open-circuit">Open circuit</b></p>
-      <ul class="columns"><!--chart--></ul>
-      <div class="tools" hidden><button type="button" class="act quiet" data-year="" aria-pressed="true">Show all years</button><p class="small">Pick a year to see where I was diving.</p></div>
-      <p class="small">From my Garmin dive log, through <!--through-->. It starts in <!--since-->, so 2020 is only a few months, and earlier dives aren't in it.</p>
-    </section>
-    <section aria-labelledby="by-area">
-      <h2 id="by-area">Where I was diving <span class="when" role="status"></span></h2>
-      <div class="coast">
-        <svg viewBox="0 0 800 1000" aria-hidden="true"><path d="<!--coast-->"/></svg>
-        <ul><!--map--></ul>
+
+  <section class="in view" id="worldwide" aria-labelledby="worldwide-name">
+    <h2 id="worldwide-name">Worldwide</h2>
+    <p class="lead">I've logged <!--world-dives--> dives since <!--since-->, on <!--world-days--> days. That adds up to about <!--world-hours--> hours underwater. I switched to a <a href="/#rebreather">rebreather</a> in 2025, and I've done <!--world-rebreather--> of these dives on it.</p>
+    <div class="earth" aria-hidden="true">
+      <svg viewBox="0 0 1160 320"><path d="<!--world-land-->"/></svg>
+      <ul><!--world-map--></ul>
+    </div>
+    <div class="both">
+      <div>
+        <h3>By year</h3>
+        <p class="key" aria-hidden="true"><b class="loop">Rebreather</b><b class="open-circuit">Open circuit</b></p>
+        <ul class="columns"><!--world-chart--></ul>
+        <div class="tools" hidden><button type="button" class="act quiet" data-year="" aria-pressed="true">Show all years</button><p class="small">Pick a year to see where I was diving.</p></div>
       </div>
-      <p class="small">Bigger circles mean more dives. Each one covers a stretch of coast, so it isn't a dive site. Dives with no area recorded: <!--unknown-->.</p>
-    </section>
-  </div>
-  <section>
-    <h2 id="numbers">All the numbers</h2>
-    <div class="wide" tabindex="0" role="region" aria-labelledby="numbers"><table><!--table--></table></div>
+      <div>
+        <h3>Where I was diving <span class="when" role="status"></span></h3>
+        <ul class="ranks"><!--world-list--></ul>
+      </div>
+    </div>
+    <h3 id="world-numbers">All the numbers</h3>
+    <div class="wide" tabindex="0" role="region" aria-labelledby="world-numbers"><table><!--world-table--></table></div>
   </section>
+
+  <section class="in view" id="florida" aria-labelledby="florida-name">
+    <h2 id="florida-name">Florida</h2>
+    <p class="lead">Most of my diving is at home. I've logged <!--dives--> dives in Florida since <!--since-->, on <!--days--> days. That's about <!--hours--> hours, and <!--rebreather--> of these dives were on the <a href="/#rebreather">rebreather</a>.</p>
+    <div class="both">
+      <div>
+        <h3>By year</h3>
+        <p class="key" aria-hidden="true"><b class="loop">Rebreather</b><b class="open-circuit">Open circuit</b></p>
+        <ul class="columns"><!--chart--></ul>
+        <div class="tools" hidden><button type="button" class="act quiet" data-year="" aria-pressed="true">Show all years</button><p class="small">Pick a year to see where I was diving.</p></div>
+      </div>
+      <div>
+        <h3>Where I was diving <span class="when" role="status"></span></h3>
+        <div class="coast">
+          <svg viewBox="0 0 800 1000" aria-hidden="true"><path d="<!--coast-->"/></svg>
+          <ul><!--map--></ul>
+        </div>
+        <p class="small">Bigger circles mean more dives. Each one covers a stretch of coast, so it isn't a dive site. Dives with no area recorded: <!--unknown-->.</p>
+      </div>
+    </div>
+    <h3 id="florida-numbers">All the numbers</h3>
+    <div class="wide" tabindex="0" role="region" aria-labelledby="florida-numbers"><table><!--table--></table></div>
+  </section>
+
+  <p class="in small source">From my Garmin dive log, through <!--through-->. It starts in <!--since-->, so 2020 is only a few months, and earlier dives aren't in it.</p>
 </main>
 <script type="module" src="/dives.js"></script>
 </body>

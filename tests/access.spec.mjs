@@ -15,7 +15,7 @@ for (const [name, size, address] of [
   ["the home page on a desktop", { width: 1280, height: 720 }, "/"],
   ["the home page on a phone", PHONE, "/"],
   ["the dives page on a desktop", { width: 1280, height: 720 }, "/dives"],
-  ["the dives page on a phone", PHONE, "/dives"],
+  ["the Florida dives on a phone", PHONE, "/dives#florida"],
   ["the Bailout page", { width: 1280, height: 720 }, "/missing"],
 ])
   test(`${name} passes the accessibility scan`, async ({ page }) => {
