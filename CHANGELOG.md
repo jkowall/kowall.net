@@ -11,6 +11,7 @@ What a visitor to the site would notice. The format follows [Keep a Changelog 1.
 - Details that search engines can read about Jonah's job, projects, and profiles.
 - A page of logged dives at [kowall.net/dives](https://kowall.net/dives): totals by year and by place, worldwide and in Florida, and the liveaboard trips. The diving and travel sections link to it.
 - The southern Red Sea on the travel globe.
+- A button to book a time with Jonah, in the contact section and on the speaking page.
 
 ### Changed
 
