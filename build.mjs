@@ -64,7 +64,7 @@ fs.writeFileSync("dist/dives.html", withDives(renderDives(log, read("src/dives.h
 fs.writeFileSync("dist/dives.css", (await transform(read("src/dives.css"), { loader: "css", minify: true })).code);
 
 // The content security policy allows inline scripts by their hash, so it always matches the page.
-const inline = [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(
+const inline = [...page.matchAll(/<script>([\s\S]*?)<\/script\b[^>]*>/gi)].map(
   ([, code]) => `'sha256-${createHash("sha256").update(code).digest("base64")}'`,
 );
 fs.writeFileSync("dist/_headers", read("public/_headers").replace("<script-hashes>", inline.join(" ")));
