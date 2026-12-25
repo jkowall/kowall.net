@@ -21,7 +21,7 @@ npm start
 | Places on the globe | `src/places.json`: a name, a position, a sentence, and a link |
 | Talks and writing | `talks/talks.json`: one line for each, in any order |
 | Photos | `public/img/`, with the words in `src/index.html` or `src/places.json`. [AGENTS.md](AGENTS.md) has the sizes |
-| Dive totals | `src/dives.json` |
+| Dive totals, by year and by area | `src/dives.json`. The words around them are in `src/dives.html` |
 | Jaeger counts by year | Nothing. A GitHub job updates `activity/activity.json` every Monday |
 | Water temperature, waves, and tide | Nothing. `worker/` asks NOAA when someone visits |
 

@@ -4,7 +4,7 @@ Rules for AI assistants and people working on this repository. Read this first, 
 
 ## What this is
 
-Jonah Kowall's personal website: one page, plus the "Bailout" page for missing addresses. It is static files on Cloudflare Workers, with one small Worker route for water readings.
+Jonah Kowall's personal website: one page, plus the dives page at `/dives` and the "Bailout" page for missing addresses. It is static files on Cloudflare Workers, with one small Worker route for water readings.
 
 ## Content rules
 
@@ -12,7 +12,7 @@ Jonah Kowall's personal website: one page, plus the "Bailout" page for missing a
 2. No em dashes, anywhere in the repository.
 3. Don't invent facts about Jonah, and don't add personal details that aren't on the site yet without asking.
 4. Link everything that has a page of its own.
-5. The dive log is totals only. No dates or positions of single dives, in the page or in the repository.
+5. The dive log is totals by year and by area. No dates or positions of single dives, in the pages or in the repository. The points on the map are towns, not dive sites.
 6. Use only photos that Jonah picked. Credit anyone else's. No recognizable strangers, and no location data inside the file.
 7. Keep the Dive Rite notice under the apps word for word. Never use an equipment maker's logo or product photo.
 8. The Jaeger, OpenSearch, and OpenTelemetry logos are trademarks, and the 3D versions need the owners' written permission before the site is at kowall.net.
@@ -33,6 +33,7 @@ The sections, in order: `#home` (reef), `#diving` (with `#conditions`, the water
 | `src/globe.js` | The globe. It reads the list of places that is already in the page |
 | `src/compare.js`, `src/talks.js`, `src/conditions.js` | The photo slider, the talks list, and the water strip |
 | `worker/` | Answers `/conditions.json` from NOAA, and keeps the last good readings for a week |
+| `src/dives.html`, `src/dives.css`, `src/dives.js`, `dives/` | The dives page: the words, the look, choosing a year, and the code that turns `src/dives.json` into the chart, map, and table |
 | `activity/`, `talks/` | Data, and the code that turns it into HTML when the site is built |
 
 - **Career.** The tanks are one picture with eight cylinders. `data-x` on each `.job` is the center of its cylinder, in percent of the picture's width. If the window has room for the longest job, the scene is pinned and each job takes its turn. Otherwise, the tanks stick to the top and the jobs scroll underneath, so no text is ever cut off.

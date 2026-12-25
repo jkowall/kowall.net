@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
 import { render } from "../../activity/render.mjs";
+import { render as renderDives } from "../../dives/render.mjs";
 import { SHOWN, items } from "../../talks/talks.mjs";
 
 const json = (file) => JSON.parse(fs.readFileSync(new URL(`../../${file}`, import.meta.url)));
@@ -67,4 +68,22 @@ test("the dive areas add up to the total", () => {
     Object.values(log.byYear).reduce((sum, n) => sum + n, 0),
     log.dives,
   );
+  assert.equal(
+    Object.values(log.rebreatherByYear).reduce((sum, n) => sum + n, 0),
+    log.rebreather,
+  );
+  for (const [year, n] of Object.entries(log.byYear)) {
+    assert.equal(
+      log.areas.reduce((sum, area) => sum + (area.byYear[year] ?? 0), 0),
+      n,
+      `the areas in ${year}`,
+    );
+    assert.ok(log.rebreatherByYear[year] <= n, `rebreather dives in ${year}`);
+  }
+});
+
+test("a dive area without a point on the map stops the build", () => {
+  const log = json("src/dives.json");
+  log.areas[0].area = "Atlantis";
+  assert.throws(() => renderDives(log, "<!--map-->"), /no point on the map for "Atlantis"/);
 });

@@ -75,18 +75,21 @@ const single = /"(date|lat|lon|time|start|maxDepthFt|minutes)"/.exec(read("src/d
 if (single) problems.push(`src/dives.json has "${single[1]}". It holds totals only.`);
 
 // The finished pages: every address inside the site exists, and each picture is described.
-const ids = new Set([...read("dist/index.html").matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id));
-for (const page of ["dist/index.html", "dist/404.html"]) {
+const idsOf = (page) => new Set([...read(page).matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id));
+for (const page of ["dist/index.html", "dist/404.html", "dist/dives.html"]) {
   const html = read(page);
+  const own = idsOf(page);
+  const home = idsOf("dist/index.html");
   const sets = [...html.matchAll(/\ssrcset="([^"]*)"/g)].flatMap(([, set]) =>
     set.split(", ").map((one) => one.split(" ")[0]),
   );
   for (const address of [...[...html.matchAll(/\s(?:href|src)="([^"]*)"/g)].map(([, one]) => one), ...sets]) {
     if (/^(https:|mailto:)/.test(address)) continue;
     const [file, anchor] = address.split("#");
-    if (file && file !== "/" && !fs.existsSync(path.join("dist", file)))
+    // Cloudflare serves dives.html at /dives.
+    if (file && file !== "/" && ![file, `${file}.html`].some((name) => fs.existsSync(path.join("dist", name))))
       problems.push(`${page} points to ${address}, which isn't there`);
-    if (anchor && !ids.has(anchor)) problems.push(`${page} points to #${anchor}, which isn't on the home page`);
+    if (anchor && !(file ? home : own).has(anchor)) problems.push(`${page} points to ${address}, which isn't there`);
   }
   for (const [tag] of html.matchAll(/<img\b[^>]*>/g))
     if (!/\salt="/.test(tag)) problems.push(`${page} has a picture without alt text: ${tag.slice(0, 90)}`);
@@ -109,4 +112,4 @@ if (problems.length) {
   console.error(problems.join("\n"));
   process.exit(1);
 }
-console.log(`${texts.length} text files, ${pictures.length} pictures, and both pages pass.`);
+console.log(`${texts.length} text files, ${pictures.length} pictures, and all three pages pass.`);

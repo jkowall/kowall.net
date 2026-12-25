@@ -1,0 +1,214 @@
+/* The dives page. It loads after style.css and uses its variables. */
+.log {
+  background: linear-gradient(var(--sea), #063c4e 40%, #0b5468) no-repeat var(--sea);
+}
+.log main {
+  padding: 130px 0 90px;
+}
+.back {
+  padding: 8px 0;
+  font-weight: 540;
+}
+.log h1 {
+  font-size: clamp(46px, 7vw, 100px);
+}
+.log h2 {
+  font-size: clamp(28px, 3vw, 42px);
+}
+.intro p {
+  margin-top: 22px;
+  max-width: 58ch;
+}
+.log .small {
+  margin-top: 16px;
+  max-width: 60ch;
+}
+.both {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(48px, 6vw, 96px);
+  margin: clamp(50px, 6vw, 90px) 0;
+}
+.log .loop {
+  --mark: var(--buoy);
+}
+.log .open-circuit {
+  --mark: #2fa08e;
+}
+.log .key {
+  margin-top: 14px;
+  font-size: 15px;
+}
+
+/* The chart */
+.columns {
+  --tall: clamp(310px, 33vw, 470px);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(30px, 1fr));
+  margin-top: 18px;
+}
+.columns button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  width: 100%;
+  height: calc(var(--tall) + 70px);
+  border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.columns button:hover {
+  background: #ffffff12;
+}
+.columns b {
+  font-weight: 640;
+}
+.columns i {
+  width: min(44px, 78%);
+  height: calc(var(--part) * var(--tall));
+  background: var(--mark);
+  color: #0a2029;
+  font-style: normal;
+  font-size: 15px;
+  font-weight: 620;
+  line-height: 26px;
+}
+.columns b + i {
+  border-radius: 4px 4px 0 0;
+}
+.columns span {
+  align-self: stretch;
+  margin-top: -2px;
+  padding-top: 8px;
+  border-top: 1px solid #ffffff59;
+  font-size: 15px;
+}
+.columns i,
+.coast li {
+  transition: opacity 0.2s;
+}
+.one .columns [aria-pressed="false"] i {
+  opacity: 0.4;
+}
+.columns [aria-pressed="true"] span {
+  font-weight: 700;
+  box-shadow: inset 0 3px var(--paper);
+}
+.log .tools .small {
+  margin: 0;
+}
+
+/* The map */
+.when {
+  color: var(--soft);
+}
+.coast {
+  position: relative;
+  aspect-ratio: 4/5;
+  margin-top: 18px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #042a38;
+  container-type: inline-size;
+}
+.coast svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: #35606a;
+  stroke: #7fa9ae;
+  stroke-width: 1.5;
+}
+.coast li {
+  position: absolute;
+  --d: max(6px, var(--size) * 10cqw);
+}
+.coast i {
+  position: absolute;
+  width: var(--d);
+  height: var(--d);
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: #f6f2e9d9;
+  box-shadow: 0 0 0 2px #042a38;
+  transition:
+    width 0.35s,
+    height 0.35s;
+}
+.coast span {
+  transition: left 0.35s;
+  position: absolute;
+  left: calc(var(--d) / 2 + 8px);
+  translate: 0 -50%;
+  width: max-content;
+  font-size: clamp(13px, 2.9cqw, 17px);
+  line-height: 1.2;
+}
+.coast b {
+  margin-right: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.coast .none span {
+  color: #9fb9be;
+}
+.coast .none i {
+  opacity: 0;
+}
+
+/* The table */
+.wide {
+  margin-top: 18px;
+  overflow-x: auto;
+}
+.log table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.log :is(th, td) {
+  padding: 9px 0 9px 18px;
+  border-top: 1px solid #ffffff2b;
+  text-align: right;
+  font-weight: 400;
+}
+.log th:first-child {
+  min-width: 150px;
+  padding-left: 0;
+  text-align: left;
+}
+.log thead th {
+  border: 0;
+  color: var(--soft);
+}
+.log tfoot :is(th, td) {
+  border-top-color: #ffffff8c;
+  font-weight: 640;
+}
+
+@media (max-width: 860px) {
+  .log main {
+    padding-top: 100px;
+  }
+  .both {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .columns {
+    --tall: 310px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .coast :is(i, span),
+  .columns i {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .columns i,
+  .coast i,
+  .key b::before {
+    forced-color-adjust: none;
+  }
+}
