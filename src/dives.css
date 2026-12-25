@@ -199,6 +199,16 @@
     --tall: 310px;
   }
 }
+@media (max-width: 360px) {
+  .coast span {
+    left: calc(var(--d) / 2 + 5px);
+    font-size: 12px;
+    letter-spacing: -0.02em;
+  }
+  .coast b {
+    margin-right: 0;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .coast :is(i, span),
   .columns i {
