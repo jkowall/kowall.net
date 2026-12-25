@@ -44,6 +44,8 @@ test("the home page leads to the Florida dives, and back", async ({ page }) => {
   await expect(page.locator("#worldwide")).toBeHidden();
   await page.getByRole("link", { name: "Back to diving" }).click();
   await expect(page).toHaveURL("/#diving");
+  await page.getByRole("link", { name: "See all my dives" }).click();
+  await expect(page).toHaveURL("/dives");
 });
 
 test("the switch keeps the address, and the back button works", async ({ page }) => {
