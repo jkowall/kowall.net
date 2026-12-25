@@ -8,7 +8,14 @@ updates:
       day: monday
     open-pull-requests-limit: 5
     groups:
-      # three stays out of the group, because a new version can change how the 3D scenes look.
+      # One pull request for all security fixes, so lockfile changes do not conflict.
+      security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+        exclude-patterns:
+          - three
+      # three stays out of both groups, because a new version can change how the 3D scenes look.
       tools:
         dependency-type: development
         update-types:
@@ -19,3 +26,7 @@ updates:
     schedule:
       interval: weekly
       day: monday
+    groups:
+      github-actions:
+        patterns:
+          - "*"

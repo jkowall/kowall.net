@@ -1,0 +1,19 @@
+name: Suggestion
+description: Suggest something for the site, such as a missing talk or a better way to show something.
+title: "feature: "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you'd add or change
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Why
+      description: Who it helps, or what is missing without it.
+    validations:
+      required: true
