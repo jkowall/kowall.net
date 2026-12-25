@@ -72,6 +72,27 @@ for (const size of [DESKTOP, PHONE])
     expect(problems).toEqual([]);
   });
 
+test("an upright screen gets the tall reef, and turning the phone swaps it", async ({ page }) => {
+  const asked = new Set();
+  page.on("request", (request) => {
+    const file = new URL(request.url()).pathname.split("/").pop();
+    if (/^(reef|octopus)(-|\.)(?!1000)/.test(file)) asked.add(file);
+  });
+  await page.setViewportSize(PHONE);
+  const problems = await visit(page);
+  const still = page.locator(".hero .still");
+  await expect.poll(() => still.evaluate((el) => el.currentSrc)).toContain("reef-tall-lit");
+  await page.waitForLoadState("networkidle");
+  expect([...asked].filter((file) => !file.includes("tall"))).toEqual([]);
+
+  asked.clear();
+  await page.setViewportSize({ width: PHONE.height, height: PHONE.width });
+  await expect.poll(() => still.evaluate((el) => el.currentSrc)).toContain("reef-lit");
+  const drawn = await page.evaluate(() => !!document.createElement("canvas").getContext("webgl2"));
+  if (drawn) await expect.poll(() => [...asked].some((file) => file.startsWith("octopus."))).toBe(true);
+  expect(problems).toEqual([]);
+});
+
 test("the photo slider follows the pointer and the keyboard", async ({ page }) => {
   const problems = await visit(page);
   await goTo(page, ".compare", "center");

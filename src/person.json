@@ -1,0 +1,99 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://kowall.net/#site",
+      "name": "Jonah Kowall",
+      "alternateName": "kowall.net",
+      "url": "https://kowall.net/",
+      "inLanguage": "en-US",
+      "author": { "@id": "https://kowall.net/#jonah" }
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://kowall.net/#page",
+      "name": "Jonah Kowall",
+      "url": "https://kowall.net/",
+      "isPartOf": { "@id": "https://kowall.net/#site" },
+      "dateCreated": "2026-12-24T16:35:00-05:00",
+      "mainEntity": {
+        "@type": "Person",
+        "@id": "https://kowall.net/#jonah",
+        "name": "Jonah Kowall",
+        "alternateName": "jkowall",
+        "url": "https://kowall.net/",
+        "image": "https://kowall.net/img/photo/jonah.webp",
+        "description": "SVP of Product and Design at Spacelift, Jaeger maintainer, former Gartner analyst, and rebreather diver.",
+        "email": "mailto:jkowall@kowall.net",
+        "jobTitle": "SVP, Product and Design",
+        "worksFor": { "@type": "Organization", "name": "Spacelift", "url": "https://spacelift.io/" },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Wentworth Institute of Technology",
+          "url": "https://wit.edu/"
+        },
+        "knowsAbout": [
+          "Observability",
+          "Distributed tracing",
+          "Infrastructure as code",
+          "Open source",
+          "Product management",
+          "Rebreather diving"
+        ],
+        "sameAs": [
+          "https://github.com/jkowall",
+          "https://linkedin.com/in/jkowall",
+          "https://x.com/jkowall",
+          "https://www.instagram.com/jkowall/",
+          "https://www.youtube.com/@jkowall",
+          "https://thenewstack.io/author/jonahkowall/",
+          "https://www.techtarget.com/contributor/Jonah-Kowall",
+          "https://www.gartner.com/analyst/39722"
+        ]
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Jaeger",
+      "url": "https://www.jaegertracing.io/",
+      "codeRepository": "https://github.com/jaegertracing/jaeger",
+      "maintainer": { "@id": "https://kowall.net/#jonah" }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "OpenSearch",
+      "url": "https://opensearch.org/",
+      "codeRepository": "https://github.com/opensearch-project/OpenSearch",
+      "contributor": { "@id": "https://kowall.net/#jonah" }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "OpenTelemetry",
+      "url": "https://opentelemetry.io/",
+      "codeRepository": "https://github.com/open-telemetry/opentelemetry-collector",
+      "contributor": { "@id": "https://kowall.net/#jonah" }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Barefoot Blender",
+      "url": "https://trimix-blender.com/",
+      "codeRepository": "https://github.com/jkowall/Barefoot-Blender",
+      "author": { "@id": "https://kowall.net/#jonah" }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Barefoot Planner",
+      "url": "https://planner.barefootdive.app/",
+      "codeRepository": "https://github.com/jkowall/Barefoot-Planner",
+      "author": { "@id": "https://kowall.net/#jonah" }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Barefoot Choptima",
+      "url": "https://choptima.barefootdive.app/",
+      "codeRepository": "https://github.com/jkowall/Barefoot-Choptima",
+      "author": { "@id": "https://kowall.net/#jonah" }
+    }
+  ]
+}

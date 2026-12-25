@@ -27,6 +27,7 @@ test.describe("the whole page", () => {
       "rebreather",
       "career",
       "source",
+      "talks",
       "apps",
       "experiment",
       "travel",

@@ -1,0 +1,79 @@
+/* The page for event organizers. It loads after style.css and uses its variables. */
+.speak {
+  background: linear-gradient(#04222f, var(--wall) 260px, var(--night) 900px) no-repeat var(--night);
+}
+.speak main {
+  display: grid;
+  grid-template: "ask photo" auto "rest photo" 1fr / minmax(0, 1.35fr) minmax(0, 0.8fr);
+  gap: 0 clamp(36px, 7vw, 120px);
+  padding: 130px 0 100px;
+}
+.speak h1 {
+  font-size: clamp(46px, 6vw, 92px);
+}
+.speak h2 {
+  margin-top: 40px;
+  font-size: clamp(24px, 2.2vw, 32px);
+}
+.speak p {
+  max-width: 66ch;
+}
+.intro {
+  grid-area: ask;
+}
+.intro > p {
+  margin-top: 20px;
+  max-width: 46ch;
+  font-size: clamp(18px, 1.5vw, 21px);
+}
+.speak figure {
+  grid-area: photo;
+}
+.speak img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+.rest {
+  grid-area: rest;
+}
+#topics p,
+.bio {
+  margin-top: 8px;
+}
+#topics .more,
+#topics .all {
+  margin-top: 6px;
+}
+#topics .all {
+  margin-top: 28px;
+  font-weight: 560;
+}
+.bio {
+  margin-top: 16px;
+  padding-left: 20px;
+  border-left: 2px solid var(--buoy);
+}
+.bio p + p {
+  margin-top: 14px;
+}
+.speak section[aria-labelledby="full-bio"] h2 {
+  margin-top: 64px;
+}
+@media (min-width: 861px) {
+  .speak figure {
+    position: sticky;
+    top: 104px;
+    align-self: start;
+  }
+}
+@media (max-width: 860px) {
+  .speak main {
+    display: block;
+    padding-top: 100px;
+  }
+  .speak figure {
+    max-width: 300px;
+    margin-top: 32px;
+  }
+}

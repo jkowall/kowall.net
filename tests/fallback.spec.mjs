@@ -29,7 +29,7 @@ test("without WebGL, the still pictures show and nothing breaks", async ({ page 
   await walk(page);
   for (const scene of ["#home", "#shark", "#travel", "#wildlife"]) {
     await goTo(page, scene);
-    const still = page.locator(`${scene} > .still`);
+    const still = page.locator(`${scene} .still`);
     await expect(still).toHaveCSS("opacity", "1");
     await expect.poll(() => still.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
   }

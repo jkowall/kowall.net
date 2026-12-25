@@ -14,7 +14,7 @@ fs.rmSync("dist", { recursive: true, force: true });
 fs.cpSync("public", "dist", { recursive: true });
 
 await build({
-  entryPoints: ["src/main.js", "src/bailout.js"],
+  entryPoints: ["src/main.js", "src/bailout.js", "src/speaking.js"],
   outdir: "dist",
   bundle: true,
   splitting: true,
@@ -24,7 +24,8 @@ await build({
   legalComments: "linked",
   logLevel: "warning",
 });
-fs.writeFileSync("dist/style.css", (await transform(read("src/style.css"), { loader: "css", minify: true })).code);
+for (const file of ["style.css", "speaking.css"])
+  fs.writeFileSync(`dist/${file}`, (await transform(read(`src/${file}`), { loader: "css", minify: true })).code);
 
 // Totals from the dive log, wherever the page or a place says <!--dives-->, <!--rebreather-->, or <!--since-->.
 const log = JSON.parse(read("src/dives.json"));
@@ -48,7 +49,9 @@ const place = (p) => {
 };
 
 const talks = items(JSON.parse(read("talks/talks.json")));
+const person = JSON.stringify(JSON.parse(read("src/person.json"))).replaceAll("<", "\\u003c");
 const page = read("src/index.html")
+  .replace("<!--person-->", () => `<script type="application/ld+json">${person}</script>`)
   .replaceAll("<!--count-->", places.length)
   .replace("<!--places-->", () => places.map(place).join(""))
   .replace("<!--talks-->", () => talks.first)
@@ -56,7 +59,7 @@ const page = read("src/index.html")
   .replaceAll("<!--talks-total-->", talks.total)
   .replace("<!--activity-->", () => render(JSON.parse(read("activity/activity.json"))));
 fs.writeFileSync("dist/index.html", withDives(page));
-fs.copyFileSync("src/404.html", "dist/404.html");
+for (const file of ["404.html", "speaking.html"]) fs.copyFileSync(`src/${file}`, `dist/${file}`);
 
 // The content security policy allows inline scripts by their hash, so it always matches the page.
 const inline = [...page.matchAll(/<script>([\s\S]*?)<\/script\b[^>]*>/gi)].map(

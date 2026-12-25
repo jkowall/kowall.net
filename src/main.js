@@ -58,8 +58,43 @@ function hour() {
     else a.removeAttribute("aria-current");
 }
 
+// The reef is two pictures: a wide one, and a tall one for phones and tablets held upright. This is what sits where, in parts of each picture.
+const reefs = {
+  wide: {
+    files: { uA: "img/reef.webp", uB: "img/reef-lit.webp", uD: "img/reef-depth.jpg", uC: "img/octopus.webp" },
+    den: [0.772, 0.585],
+    more: {
+      uDen: [0.73542, 0.51481, 0.08854, 0.15741],
+      uDeep: 0.0055,
+      uFront: 0.5,
+      uDiver: [0.665, 0.37, 0.17, 0.24],
+      uSun: [0.655, -0.06],
+      uGrain: [1, 1],
+    },
+  },
+  tall: {
+    files: {
+      uA: "img/reef-tall.webp",
+      uB: "img/reef-tall-lit.webp",
+      uD: "img/reef-tall-depth.jpg",
+      uC: "img/octopus-tall.webp",
+    },
+    den: [0.739, 0.496],
+    more: {
+      uDen: [0.62407, 0.43056, 0.2787, 0.14769],
+      uDeep: 0.0165,
+      uFront: 2,
+      uDiver: [0.56, 0.35, 0.44, 0.13],
+      uSun: [0.6, -0.04],
+      uGrain: [0.5, 1.78],
+    },
+  },
+};
+const upright = matchMedia("(max-aspect-ratio: 6/7)"),
+  pick = () => (upright.matches ? reefs.tall : reefs.wide);
+let reef = pick();
+
 // The octopus on the red sponge. It takes a visitor's own light, held close, to see it. Then it notices, and shows its blue rings.
-const DEN = [0.772, 0.585];
 let seen = 0,
   rings = 0,
   held = 0,
@@ -81,17 +116,17 @@ ask.addEventListener("click", () => {
 function hunt(v, dt, idle) {
   const [x, y, w, h] = v.box,
     far = Math.hypot(
-      (((x + v.light[0] * w - DEN[0]) / w) * innerWidth) / innerHeight,
-      (y + v.light[1] * h - DEN[1]) / h,
+      (((x + v.light[0] * w - reef.den[0]) / w) * innerWidth) / innerHeight,
+      (y + v.light[1] * h - reef.den[1]) / h,
     );
   const near = over.used && !idle && v.lit <= 1 && far < (seen > 0.5 ? 0.24 : 0.15);
   held = near ? held + dt : 0;
   seen = calm.matches ? +near : ease(seen, +near, dt, near ? 5 : 2.5);
   rings = calm.matches ? +near : ease(rings, +(held > 0.9), dt, held > 0.9 ? 1.6 : 3);
   if (seen < 0.004) seen = 0;
-  v.more = { uSeen: seen, uRings: rings };
-  clue.style.setProperty("--x", `${((DEN[0] - x) / w) * 100}%`);
-  clue.style.setProperty("--y", `${((DEN[1] - y) / h) * 100}%`);
+  v.more = { ...reef.more, uSeen: seen, uRings: rings };
+  clue.style.setProperty("--x", `${((reef.den[0] - x) / w) * 100}%`);
+  clue.style.setProperty("--y", `${((reef.den[1] - y) / h) * 100}%`);
   if (rings > 0.6 && !told) {
     told = true;
     say("found", "You found the octopus. Blue rings mean back off.");
@@ -108,39 +143,47 @@ function hunt(v, dt, idle) {
 const hero = $("#home"),
   over = pointer(hero);
 let down = 0;
-plate(
-  hero,
-  "reef",
-  { uA: "img/reef.webp", uB: "img/reef-lit.webp", uD: "img/reef-depth.jpg", uC: "img/octopus.webp" },
-  (v, t, dt) => {
-    v.focus = v.wide ? [0.5, 0.55] : [0.69, 1];
-    v.slack = v.wide ? 1.03 : 1.24;
-    v.x = 0.665;
-    v.y = 0.37;
-    if (!down) v.light = v.wide ? [0.75, 0.76] : [0.62, 0.52];
-    down += dt || 1e-6;
-    v.lit = 1 + clamp(1.25 - down / 2.8, 0, 1);
-    const idle = !over.used || performance.now() - over.last > (rings > 0.5 ? 25000 : 7000); // Time to look at the octopus.
-    const x = idle ? (v.wide ? 0.75 : 0.62) + Math.sin(t * 0.23) * (v.wide ? 0.17 : 0.3) : over.x,
-      y = idle ? (v.wide ? 0.76 : 0.52) + Math.sin(t * 0.37) * 0.06 : over.y;
-    v.light = [ease(v.light[0], x, dt, idle ? 1.4 : 11), ease(v.light[1], y, dt, idle ? 1.4 : 11)];
-    v.tilt = [
-      ease(v.tilt[0], over.used ? 0.5 - over.x : Math.sin(t * 0.2) * 0.3, dt, 2.5),
-      ease(v.tilt[1], over.used ? 0.5 - over.y : Math.cos(t * 0.17) * 0.2, dt, 2.5),
-    ];
-    if (calm.matches) {
-      v.lit = 1;
-      v.light = over.used ? [over.x, over.y] : v.wide ? [0.7, 0.8] : [0.5, 0.55];
-      v.tilt = [0, 0];
-    }
-    hunt(v, dt, idle && !calm.matches);
-  },
-)
+plate(hero, "reef", reef.files, (v, t, dt) => {
+  // On a phone the text covers the bottom of the picture, so the bottom is what always shows. A tablet has room to show the middle.
+  const tall = reef === reefs.tall;
+  v.focus = tall ? [0.5, innerWidth < 600 ? 1 : 0.5] : v.wide ? [0.5, 0.55] : [0.69, 1];
+  v.slack = v.wide || tall ? 1.03 : 1.24;
+  const rest = v.wide ? [0.75, 0.76] : [0.62, tall ? 0.56 : 0.52]; // The visitor's light waits around here, on the reef.
+  if (!down) v.light = rest;
+  down += dt || 1e-6;
+  v.lit = 1 + clamp(1.25 - down / 2.8, 0, 1);
+  const idle = !over.used || performance.now() - over.last > (rings > 0.5 ? 25000 : 7000); // Time to look at the octopus.
+  const x = idle ? rest[0] + Math.sin(t * 0.23) * (v.wide ? 0.17 : 0.3) : over.x,
+    y = idle ? rest[1] + Math.sin(t * 0.37) * 0.06 : over.y;
+  v.light = [ease(v.light[0], x, dt, idle ? 1.4 : 11), ease(v.light[1], y, dt, idle ? 1.4 : 11)];
+  v.tilt = [
+    ease(v.tilt[0], over.used ? 0.5 - over.x : Math.sin(t * 0.2) * 0.3, dt, 2.5),
+    ease(v.tilt[1], over.used ? 0.5 - over.y : Math.cos(t * 0.17) * 0.2, dt, 2.5),
+  ];
+  if (calm.matches) {
+    v.lit = 1;
+    v.light = over.used ? [over.x, over.y] : v.wide ? [0.7, 0.8] : [0.5, 0.55];
+    v.tilt = [0, 0];
+  }
+  hunt(v, dt, idle && !calm.matches);
+})
   .then((r) => {
     site.reef = r;
     if (!r) document.documentElement.classList.add("flat");
     over.wake = r?.wake;
     if (calm.matches) r?.frame(20);
+    // Someone may turn the phone, also while the pictures load.
+    const turn = async () => {
+      const next = pick();
+      if (next === reef) return;
+      await r.show(next.files);
+      reef = next;
+      if (calm.matches) r.frame(20);
+      turn();
+    };
+    if (!r) return;
+    turn();
+    upright.addEventListener("change", turn);
   })
   .catch((e) => console.warn(e.message));
 
@@ -260,6 +303,9 @@ function go(i, jump) {
   const [from, best, to] = range(i),
     y = Math.round(pinned ? best : clamp(best, from + 2, Math.max(from + 2, to - 4)));
   show(i);
+  // On a slow device, a second click can come before the first one has moved the page. If it asks for where the page already is,
+  // Chrome ignores it and keeps going to the first one, so a real step of one pixel calls that off.
+  if (going !== null && Math.abs(scrollY - y) < 2) scrollTo({ top: y + 1, behavior: "instant" });
   going = Math.abs(scrollY - y) < 2 ? null : y;
   scrollTo({ top: y, behavior: jump || calm.matches ? "instant" : "smooth" });
 }
