@@ -9,6 +9,8 @@ What a visitor to the site would notice. The format follows [Keep a Changelog 1.
 - Talks and writing has its own section, with a link in the menu.
 - A page for event organizers at [kowall.net/speaking](https://kowall.net/speaking): topics, a full and a short bio to copy, and a photo to download. A button in the talks section opens it.
 - Details that search engines can read about Jonah's job, projects, and profiles.
+- A page of logged dives at [kowall.net/dives](https://kowall.net/dives): totals by year and by place, worldwide and in Florida, and the liveaboard trips. The diving and travel sections link to it.
+- The southern Red Sea on the travel globe.
 
 ### Changed
 
