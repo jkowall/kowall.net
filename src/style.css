@@ -1405,6 +1405,13 @@ footer h2 a {
 footer h2 a:hover {
   text-decoration: underline;
 }
+footer .act {
+  background: #0f2f3b;
+  color: #fff;
+}
+footer .act:hover {
+  background: #1b4858;
+}
 .links {
   display: flex;
   flex-wrap: wrap;

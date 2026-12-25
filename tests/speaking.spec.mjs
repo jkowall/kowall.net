@@ -19,6 +19,15 @@ test("the talks section leads to the speaking page, and back", async ({ page }) 
   await expect(page).toHaveURL("/#talks");
 });
 
+test("the contact section and the speaking page lead to the booking page", async ({ page }) => {
+  for (const address of ["/#contact", "/speaking"]) {
+    await visit(page, address);
+    const booking = page.getByRole("link", { name: "Book a time with me" });
+    await expect(booking).toBeVisible();
+    await expect(booking).toHaveAttribute("href", "https://sched.kowall.net");
+  }
+});
+
 test("organizers can copy either bio without the links, and download the photo", async ({ page }) => {
   // Not every engine lets a test read the clipboard, so the page gets one that the test can read.
   await page.addInitScript(() => {
