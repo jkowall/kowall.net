@@ -2,8 +2,12 @@ import { expect, test } from "@playwright/test";
 import { DESKTOP, PHONE, expectNoSidewaysScroll, visit } from "./site.mjs";
 
 /** The names on a map that leave it, or that touch another name. */
-const crowded = (map) =>
-  map.evaluate((map) => {
+const crowded = async (map) => {
+  await map.scrollIntoViewIfNeeded();
+  // A 3D map starts with its names stacked in a corner, unseen, and its first frame puts them in place.
+  const ready = (map) => !map.classList.contains("tall") || !!map.querySelector('li span[style*="opacity: 1"]');
+  await expect.poll(() => map.evaluate(ready), { timeout: 20_000 }).toBe(true);
+  return map.evaluate((map) => {
     const edge = map.getBoundingClientRect();
     const names = [...map.querySelectorAll("li span")]
       .filter((el) => el.style.opacity !== "0")
@@ -14,6 +18,7 @@ const crowded = (map) =>
     const touching = names.filter(([, a], i) => names.some(([, b], j) => j > i && touch(a, b)));
     return [...out, ...touching].map(([name]) => name);
   });
+};
 
 for (const size of [
   DESKTOP,
