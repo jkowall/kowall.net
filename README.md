@@ -43,6 +43,21 @@ npm start
 
 GitHub also runs the browser tests in Firefox and in WebKit, which is Safari's engine. To use a Chrome that is already installed, set `PLAYWRIGHT_CHROME_EXECUTABLE` to its path. Otherwise, run `npx playwright install chromium` once.
 
+## How it goes live
+
+Cloudflare builds and deploys every push to `main`, so a merge is live within minutes. Each pull request gets its own preview address. No deploy key is kept in this repository.
+
+| When | What GitHub does |
+| --- | --- |
+| Every pull request, and every push to `main` | Runs the checks above and scans the code with CodeQL |
+| Mondays | Opens pull requests for new versions of packages and actions (Dependabot), checks every outside link, and updates the Jaeger counts |
+
+[CHANGELOG.md](CHANGELOG.md) lists what changed for visitors.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems as [SECURITY.md](SECURITY.md) explains.
+
 ## License
 
 The code is under the [Apache License 2.0](LICENSE). The words, photos, and rendered pictures are not: [LICENSE-CONTENT.md](LICENSE-CONTENT.md) has the details and the credits.

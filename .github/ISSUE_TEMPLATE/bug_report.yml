@@ -1,0 +1,30 @@
+name: Something is wrong
+description: Report a wrong fact, a dead link, or something that looks or works badly on the site.
+title: "bug: "
+labels:
+  - bug
+body:
+  - type: textarea
+    id: actual
+    attributes:
+      label: What's wrong
+      description: Say what you saw, and what you expected instead. A screenshot helps.
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page or section
+      placeholder: https://kowall.net/#travel
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to see it again
+      description: Leave this empty for a wrong fact or a dead link.
+  - type: input
+    id: browser-device
+    attributes:
+      label: Browser and device
+      placeholder: Safari on an iPhone 17, or Firefox on Windows
