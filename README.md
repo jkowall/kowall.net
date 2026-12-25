@@ -22,6 +22,7 @@ npm start
 | Talks and writing | `talks/talks.json`: one line for each, in any order |
 | Photos | `public/img/`, with the words in `src/index.html` or `src/places.json`. [AGENTS.md](AGENTS.md) has the sizes |
 | Dive totals, by year and by place | `src/dives.json`. The words around them are in `src/dives.html` |
+| Liveaboard trips | `src/liveaboards.json`, newest first: a year, a boat, a place, and a link |
 | Jaeger counts by year | Nothing. A GitHub job updates `activity/activity.json` every Monday |
 | Water temperature, waves, and tide | Nothing. `worker/` asks NOAA when someone visits |
 

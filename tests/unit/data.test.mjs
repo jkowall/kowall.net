@@ -76,6 +76,19 @@ test("a dive area without a point on the map stops the build", () => {
   const log = json("src/dives.json");
   log.areas[0].area = "Atlantis";
   log.world.areas[0].area = "Lemuria";
-  assert.throws(() => renderDives(log, "<!--map-->"), /no point on the map for "Atlantis"/);
-  assert.throws(() => renderDives(log, "<!--world-map-->"), /no point on the map for "Lemuria"/);
+  assert.throws(() => renderDives(log, [], "<!--map-->"), /no point on the map for "Atlantis"/);
+  assert.throws(() => renderDives(log, [], "<!--world-map-->"), /no point on the map for "Lemuria"/);
+});
+
+test("the liveaboard trips are complete, newest first, and say only the year", () => {
+  const trips = json("src/liveaboards.json");
+  for (const trip of trips) {
+    assert.deepEqual(Object.keys(trip), ["year", "boat", "place", "url"]);
+    assert.ok(Number.isInteger(trip.year) && trip.boat && trip.place && trip.url.startsWith("https://"), trip.boat);
+  }
+  const years = trips.map((trip) => trip.year);
+  assert.deepEqual(
+    years,
+    years.toSorted((a, b) => b - a),
+  );
 });

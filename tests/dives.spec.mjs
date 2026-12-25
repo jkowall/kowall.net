@@ -57,6 +57,15 @@ test("the switch keeps the address, and the back button works", async ({ page })
   await expect(page.locator("#florida")).toBeHidden();
 });
 
+test("the liveaboards are listed with their boats", async ({ page }) => {
+  await visit(page, "/dives");
+  await expect(page.getByText(/^On a lot of my trips/)).toContainText(
+    "11 of these trips since 2019, on 10 different boats",
+  );
+  await expect(page.locator(".boats li")).toHaveCount(11);
+  await expect(page.getByRole("link", { name: "Roatan Aggressor" })).toHaveCount(2);
+});
+
 test("a year changes the places, and choosing it again brings all years back", async ({ page }) => {
   await visit(page, "/dives#florida");
   const view = page.locator("#florida");

@@ -1,4 +1,5 @@
-// render(log, page) puts the charts, the maps, and the tables of src/dives.json into src/dives.html. build.mjs calls it.
+// render(log, trips, page) puts the charts, the maps, and the tables of src/dives.json, and the trips of
+// src/liveaboards.json, into src/dives.html. build.mjs calls it.
 import { FLORIDA, WORLD } from "./land.mjs";
 
 export const UNKNOWN = "Area not recorded";
@@ -114,7 +115,11 @@ function table(view, total) {
   );
 }
 
-export function render(log, page) {
+// Newest first, as in the file.
+const boats = (trips) =>
+  trips.map((t) => `<li><span>${t.year}</span><a href="${t.url}">${t.boat}</a><small>${t.place}</small></li>`).join("");
+
+export function render(log, trips, page) {
   const unknown = log.areas.find((a) => a.area === UNKNOWN) ?? { dives: 0, byYear: {} };
   const parts = {
     chart: () => chart(log),
@@ -133,6 +138,10 @@ export function render(log, page) {
     "world-days": () => log.world.days,
     "world-hours": () => log.world.hours,
     "world-rebreather": () => log.world.rebreather,
+    "boat-trips": () => trips.length,
+    boats: () => new Set(trips.map((t) => t.boat)).size,
+    "boats-since": () => Math.min(...trips.map((t) => t.year)),
+    "boat-list": () => boats(trips),
     through: () => log.through,
   };
   return page.replace(/<!--([\w-]+)-->/g, (mark, name) => (parts[name] ? parts[name]() : mark));

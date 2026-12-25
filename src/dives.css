@@ -277,6 +277,31 @@
   color: #a9c3c8;
 }
 
+/* The liveaboards */
+.boats {
+  columns: 2;
+  column-gap: clamp(48px, 6vw, 96px);
+  margin: 22px 0 clamp(40px, 4.5vw, 64px);
+}
+.boats li {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  padding: 9px 0;
+  border-top: 1px solid #ffffff2b;
+  break-inside: avoid;
+}
+.boats span {
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+.boats a {
+  justify-self: start;
+}
+.boats small {
+  grid-column: 2;
+  font-size: 15px;
+}
+
 /* The table */
 .wide {
   margin-top: 18px;
@@ -323,6 +348,9 @@
   }
   .both {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .boats {
+    columns: 1;
   }
   .columns {
     --tall: 310px;

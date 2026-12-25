@@ -60,7 +60,10 @@ fs.writeFileSync("dist/index.html", withDives(page));
 fs.copyFileSync("src/404.html", "dist/404.html");
 
 // The dives page, at /dives.
-fs.writeFileSync("dist/dives.html", withDives(renderDives(log, read("src/dives.html"))));
+fs.writeFileSync(
+  "dist/dives.html",
+  withDives(renderDives(log, JSON.parse(read("src/liveaboards.json")), read("src/dives.html"))),
+);
 fs.writeFileSync("dist/dives.css", (await transform(read("src/dives.css"), { loader: "css", minify: true })).code);
 
 // The content security policy allows inline scripts by their hash, so it always matches the page.
