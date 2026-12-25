@@ -20,6 +20,8 @@ npm start
 | The text and the jobs | `src/index.html` |
 | Places on the globe | `src/places.json`: a name, a position, a sentence, and a link |
 | Talks and writing | `talks/talks.json`: one line for each, in any order |
+| The page for event organizers, with the bios | `src/speaking.html` |
+| The job, projects, and profiles that search engines read | `src/person.json` |
 | Photos | `public/img/`, with the words in `src/index.html` or `src/places.json`. [AGENTS.md](AGENTS.md) has the sizes |
 | Dive totals | `src/dives.json` |
 | Jaeger counts by year | Nothing. A GitHub job updates `activity/activity.json` every Monday |

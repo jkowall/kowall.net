@@ -14,11 +14,13 @@ const scan = async (page) => {
 for (const [name, size, address] of [
   ["the home page on a desktop", { width: 1280, height: 720 }, "/"],
   ["the home page on a phone", PHONE, "/"],
+  ["the speaking page on a desktop", { width: 1280, height: 720 }, "/speaking"],
+  ["the speaking page on a phone", PHONE, "/speaking"],
   ["the Bailout page", { width: 1280, height: 720 }, "/missing"],
 ])
   test(`${name} passes the accessibility scan`, async ({ page }) => {
     await page.setViewportSize(size);
-    await visit(page, address, { missing: address !== "/" });
+    await visit(page, address, { missing: address === "/missing" });
     await walk(page);
     expect(await scan(page)).toEqual([]);
   });

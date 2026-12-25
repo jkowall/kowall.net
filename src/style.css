@@ -1,8 +1,8 @@
 @font-face {
   font-family: Archivo;
   src: url(fonts/archivo.woff2) format("woff2");
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
+  font-weight: 400 700;
+  font-stretch: 100% 108%;
   font-display: swap;
 }
 :root {
@@ -149,6 +149,10 @@ button {
   padding: calc(16px + env(safe-area-inset-top)) var(--edge) 16px;
   text-shadow: 0 1px 12px #0127;
 }
+.back {
+  padding: 8px 0;
+  font-weight: 540;
+}
 .top::before {
   content: "";
   position: absolute;
@@ -235,6 +239,7 @@ button {
   background: var(--deep);
 }
 .scene > .still,
+.scene > picture > .still,
 .scene > canvas,
 .scene > .plate {
   position: absolute;
@@ -373,6 +378,11 @@ button {
 }
 .act:hover {
   background: #fff;
+}
+a.act {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
 }
 .act.quiet {
   background: #0a1c28b8;
@@ -847,16 +857,12 @@ figcaption {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   gap: clamp(28px, 5vw, 80px);
-  align-items: center;
-  margin-top: clamp(60px, 8vw, 120px);
+  align-items: start;
 }
 .talks img {
   width: 100%;
   height: auto;
   border-radius: 4px;
-}
-.talks h3 {
-  font-size: clamp(26px, 2.7vw, 40px);
 }
 .talks ul {
   margin-top: 16px;
@@ -877,18 +883,11 @@ figcaption {
 .talks .more {
   margin-top: 16px;
 }
-/* Talks and writing: search and filters. Goes after the .talks rules in style.css. */
-.talks:has(.works) {
-  align-items: start;
-}
 @media (min-width: 861px) {
-  .talks:has(.works) figure {
+  .talks figure {
     position: sticky;
     top: 104px;
   }
-}
-.works .find {
-  margin-top: 20px;
 }
 .works .find label {
   display: block;
@@ -952,7 +951,7 @@ figcaption {
 .talks .works .more {
   margin-top: 20px;
 }
-/* Open source activity, in #source between .row and .talks */
+/* Open source activity, the last block in #source */
 .lately {
   display: grid;
   grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
@@ -1653,12 +1652,24 @@ footer .small {
     aspect-ratio: auto;
   }
 }
-/* The reef stands closer on an upright screen, so the octopus clears the name. The same framing as in main.js. */
+/* On a nearly square screen the wide reef stands closer, so the octopus clears the name. The same framing as in main.js. */
 @media (orientation: portrait) {
-  .hero > .still {
+  .hero .still {
     inset: auto 0 0;
     height: 124%;
     object-position: 74% 50%;
+  }
+}
+/* An upright screen gets the tall reef. A phone always shows the bottom of it, because the text covers that part. */
+@media (max-aspect-ratio: 6/7) {
+  .hero .still {
+    height: 100%;
+    object-position: 50% 50%;
+  }
+}
+@media (max-aspect-ratio: 6/7) and (max-width: 599px) {
+  .hero .still {
+    object-position: 50% 100%;
   }
 }
 /* There, the note goes in the open water next to the circle, clear of the text. */
