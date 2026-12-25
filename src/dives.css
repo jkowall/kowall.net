@@ -1,0 +1,494 @@
+/* The dives page. It loads after style.css and uses its variables. */
+.log {
+  background: linear-gradient(#02415f, #04303f 1400px, #032230) no-repeat #032230;
+}
+.log main {
+  padding: 0 0 40px;
+}
+/* The still pictures. When descent.js runs, its canvas takes over. */
+.descent {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: -1;
+  width: 100%;
+  height: 100lvh;
+  opacity: 0;
+}
+.deep .descent {
+  opacity: 1;
+}
+.log::before,
+.seabed::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -2;
+  height: max(100svh, 56.25vw);
+  background: url(/img/bailout-water.jpg) 50% 0 / cover no-repeat;
+  mask: linear-gradient(#000 70%, #0000);
+}
+.log {
+  position: relative;
+}
+.seabed {
+  position: relative;
+  height: 62vh;
+}
+.seabed::before {
+  inset: auto 0 0;
+  background: url(/img/reef-lit.webp) 50% 100% / cover no-repeat;
+  height: 100%;
+  mask: linear-gradient(#0000, #000 60%);
+}
+.deep :is(.log, .seabed)::before {
+  content: none;
+}
+.intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: min(56svh, 640px);
+  padding-top: 130px;
+  text-shadow: 0 1px 22px #0129;
+}
+.view {
+  scroll-margin-top: 100vh; /* So a link to a view opens at the top of the page. */
+  padding-top: 40px;
+}
+.views {
+  display: flex;
+  text-shadow: none;
+  gap: 8px;
+  margin-top: 26px;
+}
+.views a {
+  background: #04283899;
+  padding: 9px 18px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px #ffffff59;
+  font-weight: 620;
+  text-decoration: none;
+}
+.views a:hover {
+  background: #0b4257cc;
+}
+.views [aria-current] {
+  background: var(--paper);
+  color: #0a2029;
+  box-shadow: none;
+}
+.log h1 {
+  font-size: clamp(46px, 7vw, 100px);
+}
+.log h2 {
+  font-size: clamp(32px, 4vw, 56px);
+}
+.log h3 {
+  font-size: clamp(24px, 2.3vw, 32px);
+}
+.lead {
+  margin-top: 16px;
+  max-width: 60ch;
+}
+.log .small {
+  margin-top: 16px;
+  max-width: 60ch;
+}
+.both {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(48px, 6vw, 96px);
+  margin: clamp(40px, 4.5vw, 64px) 0;
+}
+.log .loop {
+  --mark: var(--buoy);
+}
+.log .open-circuit {
+  --mark: #2fa08e;
+}
+.log .key {
+  margin-top: 14px;
+  font-size: 15px;
+}
+
+.log .source {
+  max-width: none;
+}
+
+/* The chart */
+.columns {
+  --tall: clamp(310px, 33vw, 470px);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(30px, 1fr));
+  margin-top: 18px;
+}
+.columns button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  width: 100%;
+  height: calc(var(--tall) + 70px);
+  border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.columns button:hover {
+  background: #ffffff12;
+}
+.columns b {
+  font-weight: 640;
+}
+.columns i {
+  width: min(44px, 78%);
+  height: calc(var(--part) * var(--tall));
+  background: var(--mark);
+  color: #0a2029;
+  font-style: normal;
+  font-size: 15px;
+  font-weight: 620;
+  line-height: 26px;
+}
+.columns b + i {
+  border-radius: 4px 4px 0 0;
+}
+.columns span {
+  align-self: stretch;
+  margin-top: -2px;
+  padding-top: 8px;
+  border-top: 1px solid #ffffff59;
+  font-size: 15px;
+}
+.columns i,
+.coast li {
+  transition: opacity 0.2s;
+}
+.one .columns [aria-pressed="false"] i {
+  opacity: 0.4;
+}
+.columns [aria-pressed="true"] span {
+  font-weight: 700;
+  box-shadow: inset 0 3px var(--paper);
+}
+.log .tools .small {
+  margin: 0;
+}
+
+/* The map */
+.when {
+  color: var(--soft);
+}
+.coast {
+  position: relative;
+  aspect-ratio: 4/5;
+  margin-top: 18px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #042a38;
+  container-type: inline-size;
+}
+.coast svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: #35606a;
+  stroke: #7fa9ae;
+  stroke-width: 1.5;
+}
+.coast li {
+  position: absolute;
+  --d: max(6px, var(--size) * 10cqw);
+}
+.coast i {
+  position: absolute;
+  width: var(--d);
+  height: var(--d);
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: #f6f2e9d9;
+  box-shadow: 0 0 0 2px #042a38;
+  transition:
+    width 0.35s,
+    height 0.35s;
+}
+.coast span {
+  transition: left 0.35s;
+  position: absolute;
+  left: calc(var(--d) / 2 + 8px);
+  translate: 0 -50%;
+  width: max-content;
+  font-size: clamp(13px, 2.9cqw, 17px);
+  line-height: 1.2;
+}
+.coast b {
+  margin-right: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.coast .none span {
+  color: #9fb9be;
+}
+.coast .none i {
+  opacity: 0;
+}
+
+/* The world: a map across the page, and a list of places next to the chart */
+.earth {
+  position: relative;
+  aspect-ratio: 1160/320;
+  margin-top: 34px;
+  border-radius: 4px;
+  background: #042a38;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.earth svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: #35606a;
+}
+.earth li {
+  position: absolute;
+  --d: max(7px, var(--size) * 4.4cqw);
+}
+.earth i {
+  position: absolute;
+  width: var(--d);
+  height: var(--d);
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: #f6f2e9d9;
+  box-shadow: 0 0 0 1.5px #042a38;
+}
+.earth span {
+  position: absolute;
+  width: max-content;
+  font-size: 14px;
+  line-height: 1.1;
+  text-shadow: 0 0 4px #042a38;
+}
+.earth .right span {
+  left: calc(var(--d) / 2 + 5px);
+  translate: 0 -50%;
+}
+.earth .left span {
+  right: calc(var(--d) / 2 + 5px);
+  translate: 0 -50%;
+}
+.earth .high span {
+  translate: 0 -85%;
+}
+.earth .low span {
+  translate: 0 -15%;
+}
+.earth .above span {
+  bottom: calc(var(--d) / 2 + 3px);
+  translate: -50% 0;
+}
+.earth .below span {
+  top: calc(var(--d) / 2 + 3px);
+  translate: -50% 0;
+}
+.earth .none {
+  opacity: 0;
+}
+.earth li,
+.earth :is(i, span) {
+  transition: 0.35s;
+}
+.ranks {
+  margin-top: 18px;
+}
+.ranks li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 7px 0;
+  border-top: 1px solid #ffffff2b;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+.ranks i {
+  grid-column: 1/3;
+  height: 4px;
+  margin-top: 4px;
+  width: calc(var(--size) * var(--size) * 100%);
+  border-radius: 0 2px 2px 0;
+  background: #f6f2e9d9;
+  transition: width 0.35s;
+}
+.ranks .none {
+  color: #a9c3c8;
+}
+
+/* The liveaboards */
+.boats {
+  columns: 2;
+  column-gap: clamp(48px, 6vw, 96px);
+  margin: 22px 0 clamp(40px, 4.5vw, 64px);
+}
+.boats li {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  padding: 9px 0;
+  border-top: 1px solid #ffffff2b;
+  break-inside: avoid;
+}
+.boats span {
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+.boats a {
+  justify-self: start;
+}
+.boats small {
+  grid-column: 2;
+  font-size: 15px;
+}
+
+/* The 3D globe and the 3D coast take the place of the flat maps. columns.js puts the names where they belong. */
+.earth.tall {
+  aspect-ratio: auto;
+  height: clamp(380px, 64svh, 680px);
+  margin-top: 10px;
+  overflow: visible;
+  background: none;
+}
+.coast.tall {
+  overflow: visible;
+  background: none;
+}
+.tall :is(svg, ul),
+.live svg {
+  display: none;
+}
+.live ul {
+  display: block;
+}
+.tall > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.earth > canvas {
+  cursor: grab;
+  touch-action: pan-y;
+}
+.earth > canvas:active {
+  cursor: grabbing;
+}
+.live ul {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.live li {
+  position: static;
+  opacity: 1;
+}
+.live li i {
+  display: none;
+}
+.live.live li span {
+  display: block;
+  inset: 0 auto auto 0;
+  translate: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  text-shadow:
+    0 0 3px #03212d,
+    0 1px 10px #03212d;
+}
+.earth.live span {
+  font-weight: 560;
+}
+.coast.live span {
+  font-size: clamp(12px, 2.7cqw, 16px);
+}
+
+/* The table */
+.wide {
+  margin-top: 18px;
+  overflow-x: auto;
+}
+.log table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.log :is(th, td) {
+  padding: 9px 0 9px 18px;
+  border-top: 1px solid #ffffff2b;
+  text-align: right;
+  font-weight: 400;
+}
+.log th:first-child {
+  min-width: 150px;
+  padding-left: 0;
+  text-align: left;
+}
+.log thead th {
+  border: 0;
+  color: var(--soft);
+}
+.log tfoot :is(th, td) {
+  border-top-color: #ffffff8c;
+  font-weight: 640;
+}
+
+/* Below this width the names in Central America would touch. The list has them all. */
+@media (max-width: 1150px) {
+  .earth span {
+    display: none;
+  }
+  .earth li {
+    --d: max(5px, var(--size) * 7cqw);
+  }
+}
+@media (max-width: 860px) {
+  .intro {
+    min-height: 74svh;
+  }
+  .earth.tall {
+    height: min(112vw, 70svh);
+  }
+  .both {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .boats {
+    columns: 1;
+  }
+  .columns {
+    --tall: 310px;
+  }
+}
+@media (max-width: 360px) {
+  .coast span {
+    left: calc(var(--d) / 2 + 5px);
+    font-size: 12px;
+    letter-spacing: -0.02em;
+  }
+  .coast b {
+    margin-right: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .coast :is(i, span),
+  .earth :is(li, i, span),
+  .ranks i,
+  .columns i {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .columns i,
+  .coast i,
+  .earth i,
+  .ranks i,
+  .key b::before {
+    forced-color-adjust: none;
+  }
+}

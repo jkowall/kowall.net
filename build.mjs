@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import { build, transform } from "esbuild";
 import { render } from "./activity/render.mjs";
+import { render as renderDives } from "./dives/render.mjs";
 import { items } from "./talks/talks.mjs";
 
 process.chdir(import.meta.dirname);
@@ -14,7 +15,7 @@ fs.rmSync("dist", { recursive: true, force: true });
 fs.cpSync("public", "dist", { recursive: true });
 
 await build({
-  entryPoints: ["src/main.js", "src/bailout.js", "src/speaking.js"],
+  entryPoints: ["src/main.js", "src/bailout.js", "src/speaking.js", "src/dives.js"],
   outdir: "dist",
   bundle: true,
   splitting: true,
@@ -60,6 +61,13 @@ const page = read("src/index.html")
   .replace("<!--activity-->", () => render(JSON.parse(read("activity/activity.json"))));
 fs.writeFileSync("dist/index.html", withDives(page));
 for (const file of ["404.html", "speaking.html"]) fs.copyFileSync(`src/${file}`, `dist/${file}`);
+
+// The dives page, at /dives.
+fs.writeFileSync(
+  "dist/dives.html",
+  withDives(renderDives(log, JSON.parse(read("src/liveaboards.json")), read("src/dives.html"))),
+);
+fs.writeFileSync("dist/dives.css", (await transform(read("src/dives.css"), { loader: "css", minify: true })).code);
 
 // The content security policy allows inline scripts by their hash, so it always matches the page.
 const inline = [...page.matchAll(/<script>([\s\S]*?)<\/script\b[^>]*>/gi)].map(

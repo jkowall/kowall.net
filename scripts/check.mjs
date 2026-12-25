@@ -75,7 +75,7 @@ const single = /"(date|lat|lon|time|start|maxDepthFt|minutes)"/.exec(read("src/d
 if (single) problems.push(`src/dives.json has "${single[1]}". It holds totals only.`);
 
 // The finished pages: every address inside the site exists, and each picture is described.
-const pages = ["dist/index.html", "dist/404.html", "dist/speaking.html"];
+const pages = ["dist/index.html", "dist/404.html", "dist/speaking.html", "dist/dives.html"];
 const ids = Object.fromEntries(
   pages.map((page) => [page, [...read(page).matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id)]),
 );

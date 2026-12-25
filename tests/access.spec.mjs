@@ -14,6 +14,8 @@ const scan = async (page) => {
 for (const [name, size, address] of [
   ["the home page on a desktop", { width: 1280, height: 720 }, "/"],
   ["the home page on a phone", PHONE, "/"],
+  ["the dives page on a desktop", { width: 1280, height: 720 }, "/dives"],
+  ["the Florida dives on a phone", PHONE, "/dives#florida"],
   ["the speaking page on a desktop", { width: 1280, height: 720 }, "/speaking"],
   ["the speaking page on a phone", PHONE, "/speaking"],
   ["the Bailout page", { width: 1280, height: 720 }, "/missing"],

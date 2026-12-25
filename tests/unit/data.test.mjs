@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
 import { render } from "../../activity/render.mjs";
+import { render as renderDives } from "../../dives/render.mjs";
 import { SHOWN, items } from "../../talks/talks.mjs";
 
 const json = (file) => JSON.parse(fs.readFileSync(new URL(`../../${file}`, import.meta.url)));
@@ -56,15 +57,38 @@ test("a new year joins the Jaeger counts once it has something to show", () => {
   assert.equal(years(14), true);
 });
 
-test("the dive areas add up to the total", () => {
+test("the dives add up, in Florida and around the world", () => {
   const log = json("src/dives.json");
-  for (const key of ["dives", "rebreather"])
-    assert.equal(
-      log.areas.reduce((sum, area) => sum + area[key], 0),
-      log[key],
-    );
-  assert.equal(
-    Object.values(log.byYear).reduce((sum, n) => sum + n, 0),
-    log.dives,
+  const sum = (values) => Object.values(values).reduce((total, n) => total + n, 0);
+  for (const view of [log, log.world]) {
+    for (const key of ["dives", "rebreather"]) assert.equal(sum(view.areas.map((area) => area[key])), view[key]);
+    assert.equal(sum(view.byYear), view.dives);
+    assert.equal(sum(view.rebreatherByYear), view.rebreather);
+    for (const [year, n] of Object.entries(view.byYear)) {
+      assert.equal(sum(view.areas.map((area) => area.byYear[year] ?? 0)), n, `the areas in ${year}`);
+      assert.ok(view.rebreatherByYear[year] <= n, `rebreather dives in ${year}`);
+    }
+  }
+  assert.equal(log.world.areas.find((area) => area.area === "Florida").dives, log.dives);
+});
+
+test("a dive area without a point on the map stops the build", () => {
+  const log = json("src/dives.json");
+  log.areas[0].area = "Atlantis";
+  log.world.areas[0].area = "Lemuria";
+  assert.throws(() => renderDives(log, [], "<!--map-->"), /no point on the map for "Atlantis"/);
+  assert.throws(() => renderDives(log, [], "<!--world-map-->"), /no point on the map for "Lemuria"/);
+});
+
+test("the liveaboard trips are complete, newest first, and say only the year", () => {
+  const trips = json("src/liveaboards.json");
+  for (const trip of trips) {
+    assert.deepEqual(Object.keys(trip), ["year", "boat", "place", "url"]);
+    assert.ok(Number.isInteger(trip.year) && trip.boat && trip.place && trip.url.startsWith("https://"), trip.boat);
+  }
+  const years = trips.map((trip) => trip.year);
+  assert.deepEqual(
+    years,
+    years.toSorted((a, b) => b - a),
   );
 });

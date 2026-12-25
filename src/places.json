@@ -239,6 +239,16 @@
     "alt": "The Great Pyramid with the sun just above it."
   },
   {
+    "name": "Southern Red Sea",
+    "country": "Egypt",
+    "lat": 24.9,
+    "lon": 35.9,
+    "text": "I was on a liveaboard here in September 2021. We dived the Brothers, Daedalus, and Elphinstone.",
+    "url": "https://en.wikipedia.org/wiki/Daedalus_Reef",
+    "label": "About Daedalus Reef",
+    "dive": 1
+  },
+  {
     "name": "Tallinn",
     "country": "Estonia",
     "lat": 59.41,
