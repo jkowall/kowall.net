@@ -13,7 +13,7 @@ for (const size of [DESKTOP, { width: 768, height: 1024 }, PHONE, { width: 320, 
 test("the talks section leads to the speaking page, and back", async ({ page }) => {
   await visit(page);
   await goTo(page, "#talks");
-  await page.locator("#talks").getByRole("link", { name: "invite me to speak" }).click();
+  await page.locator("#talks").getByRole("link", { name: "Invite me to speak" }).click();
   await expect(page).toHaveURL("/speaking");
   await page.getByRole("link", { name: "Back to talks" }).click();
   await expect(page).toHaveURL("/#talks");
