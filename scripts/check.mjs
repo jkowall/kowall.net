@@ -75,22 +75,22 @@ const single = /"(date|lat|lon|time|start|maxDepthFt|minutes)"/.exec(read("src/d
 if (single) problems.push(`src/dives.json has "${single[1]}". It holds totals only.`);
 
 // The finished pages: every address inside the site exists, and each picture is described.
-const idsOf = (page) => new Set([...read(page).matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id));
-for (const page of ["dist/index.html", "dist/404.html", "dist/dives.html"]) {
+const pages = ["dist/index.html", "dist/404.html", "dist/speaking.html", "dist/dives.html"];
+const ids = Object.fromEntries(
+  pages.map((page) => [page, [...read(page).matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id)]),
+);
+for (const page of pages) {
   const html = read(page);
-  const own = idsOf(page);
-  const home = idsOf("dist/index.html");
-  const log = idsOf("dist/dives.html");
   const sets = [...html.matchAll(/\ssrcset="([^"]*)"/g)].flatMap(([, set]) =>
     set.split(", ").map((one) => one.split(" ")[0]),
   );
   for (const address of [...[...html.matchAll(/\s(?:href|src)="([^"]*)"/g)].map(([, one]) => one), ...sets]) {
     if (/^(https:|mailto:)/.test(address)) continue;
     const [file, anchor] = address.split("#");
-    // Cloudflare serves dives.html at /dives.
-    if (file && file !== "/" && ![file, `${file}.html`].some((name) => fs.existsSync(path.join("dist", name))))
-      problems.push(`${page} points to ${address}, which isn't there`);
-    if (anchor && !(file === "/dives" ? log : file ? home : own).has(anchor))
+    // Cloudflare serves index.html at /, and speaking.html at /speaking.
+    const names = file === "/" ? ["index.html"] : [file, `${file}.html`];
+    const target = file ? names.map((name) => path.join("dist", name)).find((name) => fs.existsSync(name)) : page;
+    if (!target || (anchor && !ids[target]?.includes(anchor)))
       problems.push(`${page} points to ${address}, which isn't there`);
   }
   for (const [tag] of html.matchAll(/<img\b[^>]*>/g))
@@ -98,6 +98,10 @@ for (const page of ["dist/index.html", "dist/404.html", "dist/dives.html"]) {
   for (const [, photo] of html.matchAll(/<li data-at=[^>]*\sdata-photo="([^"]+)"/g))
     if (!fs.existsSync(`dist/img/place/${photo}.webp`))
       problems.push(`${page} needs img/place/${photo}.webp, which isn't there`);
+  for (const [, data] of html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs))
+    for (const [, picture] of data.matchAll(/"image": ?"https:\/\/kowall\.net\/([^"]+)"/g))
+      if (!fs.existsSync(path.join("dist", picture)))
+        problems.push(`${page} tells search engines about ${picture}, which isn't there`);
   const left = /<!--[\w-]+-->/.exec(html);
   if (left) problems.push(`${page} still has ${left[0]}, which the build should have filled in`);
 }
@@ -110,8 +114,20 @@ for (const notice of [
 ])
   if (!home.includes(notice)) problems.push(`The home page is missing the notice "${notice.slice(0, 60)}..."`);
 
+// What search engines are told about Jonah: each link and the job are also on the page.
+const about = JSON.parse(/<script type="application\/ld\+json">(.*?)<\/script>/s.exec(home)[1])["@graph"];
+const jonah = about.find((one) => one["@type"] === "ProfilePage").mainEntity;
+const links = about
+  .flatMap((one) => [one.url, one.codeRepository])
+  .concat(jonah.sameAs, jonah.worksFor.url, jonah.alumniOf.url);
+for (const link of links)
+  if (link && link !== "https://kowall.net/" && !home.includes(`href="${link}"`))
+    problems.push(`src/person.json has ${link}, which the page doesn't link to`);
+if (!home.includes(`<h3>${jonah.worksFor.name}</h3><p class="role">${jonah.jobTitle}</p>`))
+  problems.push(`src/person.json says ${jonah.jobTitle} at ${jonah.worksFor.name}, but the career section doesn't`);
+
 if (problems.length) {
   console.error(problems.join("\n"));
   process.exit(1);
 }
-console.log(`${texts.length} text files, ${pictures.length} pictures, and all three pages pass.`);
+console.log(`${texts.length} text files, ${pictures.length} pictures, and all ${pages.length} pages pass.`);

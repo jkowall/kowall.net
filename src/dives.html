@@ -14,10 +14,12 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/img/bailout-water.jpg" as="image" fetchpriority="high">
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/dives.css">
 </head>
 <body class="log">
+<canvas class="descent" aria-hidden="true"></canvas>
 <a class="skip" href="#worldwide">Skip to the content</a>
 <header class="top"><a class="me" href="/">Jonah Kowall</a><a class="back" href="/#diving">Back to diving</a></header>
 <main>
@@ -68,7 +70,7 @@
           <svg viewBox="0 0 800 1000" aria-hidden="true"><path d="<!--coast-->"/></svg>
           <ul><!--map--></ul>
         </div>
-        <p class="small">Bigger circles mean more dives. Each one covers a stretch of coast, so it isn't a dive site. Dives with no area recorded: <!--unknown-->.</p>
+        <p class="small">Bigger means more dives. Each one covers a stretch of coast, so it isn't a dive site. Dives with no area recorded: <!--unknown-->.</p>
       </div>
     </div>
     <h3 id="florida-numbers">All the numbers</h3>
@@ -77,6 +79,7 @@
 
   <p class="in small source">From my Garmin dive log, through <!--through-->. It starts in <!--since-->, so 2020 is only a few months, and earlier dives aren't in it.</p>
 </main>
+<div class="seabed" aria-hidden="true"></div>
 <script type="module" src="/dives.js"></script>
 </body>
 </html>

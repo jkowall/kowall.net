@@ -89,7 +89,7 @@ function world(view) {
     .map((a) => {
       const [lat, lon, side] = pointOf(COUNTRIES, a.area);
       return (
-        `<li class="${side}" style="left:${percent((lon + 120) / 290)};top:${percent((52 - lat) / 80)};${size(a, view)}" ${years(a)}>` +
+        `<li class="${side}" data-at="${lat},${lon}" style="left:${percent((lon + 120) / 290)};top:${percent((52 - lat) / 80)};${size(a, view)}" ${years(a)}>` +
         `<i></i><span>${a.area}</span></li>`
       );
     })

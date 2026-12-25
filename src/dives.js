@@ -2,6 +2,29 @@
 const views = [...document.querySelectorAll(".view")];
 const links = [...document.querySelectorAll(".views a")];
 
+// The 3D parts come when they are near. Without WebGL, or if one fails, the flat map stays.
+const webgl = Boolean(document.createElement("canvas").getContext("webgl2"));
+function onSight(stage, start) {
+  if (!webgl) return;
+  stage.classList.add("tall");
+  const seen = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return;
+      seen.disconnect();
+      start(stage).catch((error) => {
+        console.warn(error);
+        stage.classList.remove("tall", "live");
+      });
+    },
+    { rootMargin: "300px" },
+  );
+  seen.observe(stage);
+}
+if (webgl)
+  import("./descent.js")
+    .then((m) => m.descent(document.querySelector(".descent")))
+    .catch((error) => console.warn(error));
+
 function open(id) {
   const view = views.find((one) => one.id === id) ?? views[0];
   for (const one of views) one.hidden = one !== view;
@@ -17,6 +40,14 @@ for (const view of views) {
   // The biggest place sets the scale. "Area not recorded" has no size of its own.
   const most = Math.max(...places.filter(({ el }) => el.matches("li")).map(({ all }) => all));
 
+  let model;
+  onSight(view.querySelector(".earth, .coast"), async (stage) => {
+    model = await (view.id === "florida"
+      ? import("./coast.js").then((m) => m.coast(stage))
+      : import("./earth.js").then((m) => m.earth(stage)));
+    model.year(view.querySelector("[data-year][aria-pressed=true]").dataset.year);
+  });
+
   const show = (year) => {
     for (const button of buttons) button.setAttribute("aria-pressed", button.dataset.year === year);
     view.classList.toggle("one", year !== "");
@@ -27,6 +58,7 @@ for (const view of views) {
       el.style.setProperty("--size", Math.sqrt(n / most));
     }
     view.querySelector(".when").textContent = year && `in ${year}`;
+    model?.year(year);
   };
   for (const button of buttons)
     button.addEventListener("click", () =>

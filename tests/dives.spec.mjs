@@ -6,6 +6,7 @@ const crowded = (map) =>
   map.evaluate((map) => {
     const edge = map.getBoundingClientRect();
     const names = [...map.querySelectorAll("li span")]
+      .filter((el) => el.style.opacity !== "0")
       .map((el) => [el.textContent, el.getBoundingClientRect()])
       .filter(([, r]) => r.width > 0);
     const out = names.filter(([, r]) => r.left < edge.left || r.right > edge.right || r.bottom > edge.bottom);
@@ -64,6 +65,25 @@ test("the liveaboards are listed with their boats", async ({ page }) => {
   );
   await expect(page.locator(".boats li")).toHaveCount(11);
   await expect(page.getByRole("link", { name: "Roatan Aggressor" })).toHaveCount(2);
+});
+
+test("the 3D parts start, and a year turns the globe to where I was", async ({ page }) => {
+  const problems = await visit(page, "/dives");
+  await expect(page.locator("html")).toHaveClass(/deep/);
+  const earth = page.locator(".earth");
+  await earth.scrollIntoViewIfNeeded();
+  await expect(earth).toHaveClass(/live/);
+  await page
+    .locator("#worldwide")
+    .getByRole("button", { name: /^2024: / })
+    .click();
+  await earth.scrollIntoViewIfNeeded();
+  const name = earth.locator("li", { hasText: "Palau" }).locator("span");
+  await expect(name).toHaveCSS("opacity", "1", { timeout: 20_000 });
+  await page.getByRole("link", { name: "Florida", exact: true }).click();
+  await page.locator(".coast").scrollIntoViewIfNeeded();
+  await expect(page.locator(".coast")).toHaveClass(/live/);
+  expect(problems).toEqual([]);
 });
 
 test("a year changes the places, and choosing it again brings all years back", async ({ page }) => {

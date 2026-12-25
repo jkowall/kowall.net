@@ -1,19 +1,68 @@
 /* The dives page. It loads after style.css and uses its variables. */
 .log {
-  background: linear-gradient(var(--sea), #063c4e 40%, #0b5468) no-repeat var(--sea);
+  background: linear-gradient(#02415f, #04303f 1400px, #032230) no-repeat #032230;
 }
 .log main {
-  padding: 130px 0 90px;
+  padding: 0 0 40px;
+}
+/* The still pictures. When descent.js runs, its canvas takes over. */
+.descent {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: -1;
+  width: 100%;
+  height: 100lvh;
+  opacity: 0;
+}
+.deep .descent {
+  opacity: 1;
+}
+.log::before,
+.seabed::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -2;
+  height: max(100svh, 56.25vw);
+  background: url(/img/bailout-water.jpg) 50% 0 / cover no-repeat;
+  mask: linear-gradient(#000 70%, #0000);
+}
+.log {
+  position: relative;
+}
+.seabed {
+  position: relative;
+  height: 62vh;
+}
+.seabed::before {
+  inset: auto 0 0;
+  background: url(/img/reef-lit.webp) 50% 100% / cover no-repeat;
+  height: 100%;
+  mask: linear-gradient(#0000, #000 60%);
+}
+.deep :is(.log, .seabed)::before {
+  content: none;
+}
+.intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: min(56svh, 640px);
+  padding-top: 130px;
+  text-shadow: 0 1px 22px #0129;
 }
 .view {
+  scroll-margin-top: 100vh; /* So a link to a view opens at the top of the page. */
   padding-top: 40px;
 }
 .views {
   display: flex;
+  text-shadow: none;
   gap: 8px;
   margin-top: 26px;
 }
 .views a {
+  background: #04283899;
   padding: 9px 18px;
   border-radius: 4px;
   box-shadow: inset 0 0 0 1px #ffffff59;
@@ -21,16 +70,12 @@
   text-decoration: none;
 }
 .views a:hover {
-  background: #ffffff1a;
+  background: #0b4257cc;
 }
 .views [aria-current] {
   background: var(--paper);
   color: #0a2029;
   box-shadow: none;
-}
-.back {
-  padding: 8px 0;
-  font-weight: 540;
 }
 .log h1 {
   font-size: clamp(46px, 7vw, 100px);
@@ -302,6 +347,67 @@
   font-size: 15px;
 }
 
+/* The 3D globe and the 3D coast take the place of the flat maps. columns.js puts the names where they belong. */
+.earth.tall {
+  aspect-ratio: auto;
+  height: clamp(380px, 64svh, 680px);
+  margin-top: 10px;
+  overflow: visible;
+  background: none;
+}
+.coast.tall {
+  overflow: visible;
+  background: none;
+}
+.tall :is(svg, ul),
+.live svg {
+  display: none;
+}
+.live ul {
+  display: block;
+}
+.tall > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.earth > canvas {
+  cursor: grab;
+  touch-action: pan-y;
+}
+.earth > canvas:active {
+  cursor: grabbing;
+}
+.live ul {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.live li {
+  position: static;
+  opacity: 1;
+}
+.live li i {
+  display: none;
+}
+.live.live li span {
+  display: block;
+  inset: 0 auto auto 0;
+  translate: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  text-shadow:
+    0 0 3px #03212d,
+    0 1px 10px #03212d;
+}
+.earth.live span {
+  font-weight: 560;
+}
+.coast.live span {
+  font-size: clamp(12px, 2.7cqw, 16px);
+}
+
 /* The table */
 .wide {
   margin-top: 18px;
@@ -343,8 +449,11 @@
   }
 }
 @media (max-width: 860px) {
-  .log main {
-    padding-top: 100px;
+  .intro {
+    min-height: 74svh;
+  }
+  .earth.tall {
+    height: min(112vw, 70svh);
   }
   .both {
     grid-template-columns: minmax(0, 1fr);

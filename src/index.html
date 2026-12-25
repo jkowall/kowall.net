@@ -18,6 +18,7 @@
 <meta name="theme-color" content="#04222f">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<!--person-->
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -27,13 +28,13 @@
   <div class="day" aria-hidden="true"><svg viewBox="0 0 96 42"><path d="M4 21 Q26 -9 48 21 T92 21"/><path class="sea" d="M0 21H96"/><circle r="4" cx="26" cy="6"/></svg><span>Midday</span></div>
   <button class="open" popovertarget="menu">Menu</button>
   <nav id="menu" popover aria-label="Sections">
-    <a href="#diving">Diving</a><a href="#career">Career</a><a href="#source">Open source</a><a href="#apps">Apps</a><a href="#travel">Travel</a><a href="#wildlife">Wildlife</a><a href="#contact">Contact</a>
+    <a href="#diving">Diving</a><a href="#career">Career</a><a href="#source">Open source</a><a href="#talks">Talks</a><a href="#apps">Apps</a><a href="#travel">Travel</a><a href="#wildlife">Wildlife</a><a href="#contact">Contact</a>
   </nav>
 </header>
 
 <main>
 <section id="home" class="scene hero" data-day="0" data-label="Midday">
-  <img class="still" src="img/reef-lit.webp" alt="Looking up from a bright coral reef at a rebreather diver, with the sun and a boat on the surface above." fetchpriority="high">
+  <picture><source media="(max-aspect-ratio: 6/7)" srcset="img/reef-tall-lit.webp"><img class="still" src="img/reef-lit.webp" alt="Looking up from a bright coral reef at a rebreather diver, with the sun and a boat on the surface above." fetchpriority="high"></picture>
   <canvas aria-hidden="true"></canvas>
   <div class="words">
     <h1>Jonah Kowall</h1>
@@ -54,11 +55,11 @@
       <p>The water off Boynton and Pompano Beach stays in the low 70s even at its coldest, so there is no off-season here, and I've logged <a href="/dives#florida"><!--dives--> dives in Florida</a> since <!--since-->. I got serious about technical diving eight years ago, and now I mostly dive a <a href="#rebreather">rebreather</a>, often with <a href="https://www.youtube.com/watch?v=BymXXl2X2Vs">a scooter</a>. I've also trained in underwater photography, <a href="https://trimix-blender.com/">gas blending</a>, and cylinder inspection.</p>
       <p>When I <a href="#travel">travel to dive</a>, I'm usually after sharks or very small animals. I post what I find on <a href="https://www.instagram.com/jkowall/">Instagram</a> and <a href="https://www.youtube.com/@jkowall">YouTube</a>.</p>
     </div>
-    <figure class="portrait"><img src="img/photo/jonah.webp" srcset="img/photo/jonah-1000.webp 1000w, img/photo/jonah.webp 1600w" sizes="(max-width: 640px) 76vw, (max-width: 860px) 91vw, 45vw" width="1600" height="1202" loading="lazy" alt="Jonah underwater in a blue mask, wearing a chest-mount rebreather and holding a dive light, with a reef wall behind."><figcaption>Photo by <a href="https://www.instagram.com/papointerdiver/">Mike Green</a></figcaption></figure>
+    <figure class="portrait"><img src="img/photo/jonah.webp" srcset="img/photo/jonah-800.webp 800w, img/photo/jonah.webp 1600w" sizes="(max-width: 640px) 60vw, (max-width: 860px) 91vw, 45vw" width="1600" height="1202" loading="lazy" alt="Jonah underwater in a blue mask, wearing a chest-mount rebreather and holding a dive light, with a reef wall behind."><figcaption>Photo by <a href="https://www.instagram.com/papointerdiver/">Mike Green</a></figcaption></figure>
   </div>
   <div class="in pair">
-    <figure style="--r:1.3333"><img src="img/photo/scooter.webp" srcset="img/photo/scooter-1000.webp 1000w, img/photo/scooter.webp 1600w" sizes="(max-width: 640px) 76vw, 43vw" width="1600" height="1200" loading="lazy" alt="Jonah over a reef on a rebreather, holding a long gray underwater scooter by the handle."><figcaption>On the rebreather with a scooter in 2026. Photo by <a href="https://www.instagram.com/papointerdiver/">Mike Green</a></figcaption></figure>
-    <figure style="--r:1.4981"><img src="img/photo/wreck.webp" srcset="img/photo/wreck-1000.webp 1000w, img/photo/wreck.webp 1600w" sizes="(max-width: 640px) 76vw, 48vw" width="1600" height="1068" loading="lazy" alt="The tall bow of a sunken ship in blue water, with a diver swimming below it."><figcaption>The bow of a wreck in the Florida Keys, in 2020. The diver gives you an idea of the size.</figcaption></figure>
+    <figure style="--r:1.3333"><img src="img/photo/scooter.webp" srcset="img/photo/scooter-800.webp 800w, img/photo/scooter.webp 1600w" sizes="(max-width: 640px) 60vw, 43vw" width="1600" height="1200" loading="lazy" alt="Jonah over a reef on a rebreather, holding a long gray underwater scooter by the handle."><figcaption>On the rebreather with a scooter in 2026. Photo by <a href="https://www.instagram.com/papointerdiver/">Mike Green</a></figcaption></figure>
+    <figure style="--r:1.4981"><img src="img/photo/wreck.webp" srcset="img/photo/wreck-800.webp 800w, img/photo/wreck.webp 1600w" sizes="(max-width: 640px) 60vw, 48vw" width="1600" height="1068" loading="lazy" alt="The tall bow of a sunken ship in blue water, with a diver swimming below it."><figcaption>The bow of a wreck in the Florida Keys, in 2020. The diver gives you an idea of the size.</figcaption></figure>
   </div>
   <div class="in" id="conditions">
     <div><h3>The water right now</h3><p class="asof small" hidden></p></div>
@@ -80,20 +81,20 @@
     <h2>What I've seen lately</h2>
     <div class="strip">
     <div class="line">
-      <figure style="--r:1.7592"><a href="https://www.instagram.com/jkowall/p/DTeS5__juL6/"><img src="img/photo/goliath.webp" srcset="img/photo/goliath-1000.webp 1000w, img/photo/goliath.webp 1600w" sizes="(max-width: 640px) 76vw, 51vw" width="1600" height="910" loading="lazy" alt="A goliath grouper the size of a person, brown with dark bars, swimming over sand."></a><figcaption>This goliath grouper came out of the blue in January 2026 to check me out. After a long faceoff, it did not eat my camera.</figcaption></figure>
-      <figure style="--r:1.4054"><a href="https://www.instagram.com/jkowall/p/DWzKFibDkrJ/"><img src="img/photo/octopus.webp" srcset="img/photo/octopus-1000.webp 1000w, img/photo/octopus.webp 1600w" sizes="(max-width: 640px) 76vw, 40vw" width="1600" height="1138" loading="lazy" alt="A small yellow octopus covered in bright blue rings, standing on its arms."></a><figcaption>A blue-ringed octopus in Palawan, trying to walk like a person.</figcaption></figure>
+      <figure style="--r:1.7592"><a href="https://www.instagram.com/jkowall/p/DTeS5__juL6/"><img src="img/photo/goliath.webp" srcset="img/photo/goliath-800.webp 800w, img/photo/goliath.webp 1600w" sizes="(max-width: 640px) 60vw, 51vw" width="1600" height="910" loading="lazy" alt="A goliath grouper the size of a person, brown with dark bars, swimming over sand."></a><figcaption>This goliath grouper came out of the blue in January 2026 to check me out. After a long faceoff, it did not eat my camera.</figcaption></figure>
+      <figure style="--r:1.4054"><a href="https://www.instagram.com/jkowall/p/DWzKFibDkrJ/"><img src="img/photo/octopus.webp" srcset="img/photo/octopus-800.webp 800w, img/photo/octopus.webp 1600w" sizes="(max-width: 640px) 60vw, 40vw" width="1600" height="1138" loading="lazy" alt="A small yellow octopus covered in bright blue rings, standing on its arms."></a><figcaption>A blue-ringed octopus in Palawan, trying to walk like a person.</figcaption></figure>
     </div>
     <div class="line three">
-      <figure style="--r:1.2442"><a href="https://www.instagram.com/jkowall/p/Dd1sEBmDg2V/"><img src="img/photo/sundial.webp" srcset="img/photo/sundial-1000.webp 1000w, img/photo/sundial.webp 1600w" sizes="(max-width: 640px) 76vw, 31vw" width="1600" height="1286" loading="lazy" alt="A striped spiral shell with the snail's feelers out, crossing black sand."></a><figcaption>A snail in Papua New Guinea. You don't see any of this unless you stop finning and stare at the bottom for a while.</figcaption></figure>
-      <figure style="--r:1.2162"><a href="https://www.instagram.com/jkowall/p/DWlbVQfDvm2/"><img src="img/photo/sea-slug.webp" srcset="img/photo/sea-slug-1000.webp 1000w, img/photo/sea-slug.webp 1600w" sizes="(max-width: 640px) 76vw, 30vw" width="1600" height="1316" loading="lazy" alt="A purple, black, white and yellow sea slug seen from the front."></a><figcaption>A nudibranch, which is a kind of sea slug, from my trip to the Philippines.</figcaption></figure>
-      <figure style="--r:1.1666"><a href="https://www.instagram.com/jkowall/p/DeCJohUkVxA/"><img src="img/photo/cuttlefish.webp" srcset="img/photo/cuttlefish-1000.webp 1000w, img/photo/cuttlefish.webp 1600w" sizes="(max-width: 640px) 76vw, 29vw" width="1600" height="1372" loading="lazy" alt="A dark cuttlefish with white speckles, looking at the camera."></a><figcaption>A cuttlefish in Papua New Guinea.</figcaption></figure>
+      <figure style="--r:1.2442"><a href="https://www.instagram.com/jkowall/p/Dd1sEBmDg2V/"><img src="img/photo/sundial.webp" srcset="img/photo/sundial-800.webp 800w, img/photo/sundial.webp 1600w" sizes="(max-width: 640px) 60vw, 31vw" width="1600" height="1286" loading="lazy" alt="A striped spiral shell with the snail's feelers out, crossing black sand."></a><figcaption>A snail in Papua New Guinea. You don't see any of this unless you stop finning and stare at the bottom for a while.</figcaption></figure>
+      <figure style="--r:1.2162"><a href="https://www.instagram.com/jkowall/p/DWlbVQfDvm2/"><img src="img/photo/sea-slug.webp" srcset="img/photo/sea-slug-800.webp 800w, img/photo/sea-slug.webp 1600w" sizes="(max-width: 640px) 60vw, 30vw" width="1600" height="1316" loading="lazy" alt="A purple, black, white and yellow sea slug seen from the front."></a><figcaption>A nudibranch, which is a kind of sea slug, from my trip to the Philippines.</figcaption></figure>
+      <figure style="--r:1.1666"><a href="https://www.instagram.com/jkowall/p/DeCJohUkVxA/"><img src="img/photo/cuttlefish.webp" srcset="img/photo/cuttlefish-800.webp 800w, img/photo/cuttlefish.webp 1600w" sizes="(max-width: 640px) 60vw, 29vw" width="1600" height="1372" loading="lazy" alt="A dark cuttlefish with white speckles, looking at the camera."></a><figcaption>A cuttlefish in Papua New Guinea.</figcaption></figure>
     </div>
     <div class="line">
-      <figure style="--r:1.5002"><a href="https://www.instagram.com/jkowall/p/DeHV_ZUjtdM/"><img src="img/photo/hawksbill.webp" srcset="img/photo/hawksbill-1000.webp 1000w, img/photo/hawksbill.webp 1600w" sizes="(max-width: 640px) 76vw, 45vw" width="1600" height="1066" loading="lazy" alt="A hawksbill turtle swimming past a reef wall."></a><figcaption>After days of staring at sand for something the size of a fingernail, it was nice to look up and see a hawksbill.</figcaption></figure>
-      <figure style="--r:1.5002"><a href="https://www.instagram.com/jkowall/p/DXPrWRVn5w0/"><img src="img/photo/frogfish.webp" srcset="img/photo/frogfish-1000.webp 1000w, img/photo/frogfish.webp 1600w" sizes="(max-width: 640px) 76vw, 45vw" width="1600" height="1066" loading="lazy" alt="The wide mouth of a green and pink frogfish that looks like a sponge."></a><figcaption>I'm officially calling it: I have a frogfish problem.</figcaption></figure>
+      <figure style="--r:1.5002"><a href="https://www.instagram.com/jkowall/p/DeHV_ZUjtdM/"><img src="img/photo/hawksbill.webp" srcset="img/photo/hawksbill-800.webp 800w, img/photo/hawksbill.webp 1600w" sizes="(max-width: 640px) 60vw, 45vw" width="1600" height="1066" loading="lazy" alt="A hawksbill turtle swimming past a reef wall."></a><figcaption>After days of staring at sand for something the size of a fingernail, it was nice to look up and see a hawksbill.</figcaption></figure>
+      <figure style="--r:1.5002"><a href="https://www.instagram.com/jkowall/p/DXPrWRVn5w0/"><img src="img/photo/frogfish.webp" srcset="img/photo/frogfish-800.webp 800w, img/photo/frogfish.webp 1600w" sizes="(max-width: 640px) 60vw, 45vw" width="1600" height="1066" loading="lazy" alt="The wide mouth of a green and pink frogfish that looks like a sponge."></a><figcaption>I'm officially calling it: I have a frogfish problem.</figcaption></figure>
     </div>
     <div class="line">
-      <figure style="--r:2.2062"><img src="img/photo/reef.webp" srcset="img/photo/reef-1000.webp 1000w, img/photo/reef.webp 2000w" sizes="(max-width: 640px) 76vw, 91vw" width="2000" height="907" loading="lazy" alt="A wide slope of brown and green corals with hundreds of small fish above it."><figcaption>A reef in the Philippines, in 2026.</figcaption></figure>
+      <figure style="--r:2.2062"><img src="img/photo/reef.webp" srcset="img/photo/reef-800.webp 800w, img/photo/reef.webp 2000w" sizes="(max-width: 640px) 60vw, 91vw" width="2000" height="907" loading="lazy" alt="A wide slope of brown and green corals with hundreds of small fish above it."><figcaption>A reef in the Philippines, in 2026.</figcaption></figure>
     </div>
     </div>
   </div>
@@ -162,10 +163,13 @@
       <div class="about"><h3><a href="https://opentelemetry.io/">OpenTelemetry</a></h3><p class="role">Contributor since the early days</p><p>I got involved at the start, when the work was on trace context, which lets agents from different vendors follow the same request. The Collector takes in traces, metrics, and logs and sends them wherever you want, so you can switch tools without instrumenting your code again.</p><p class="more"><a href="https://github.com/open-telemetry/opentelemetry-collector">Collector code</a><a href="https://www.dash0.com/podcast/2-shortcutting-your-troubleshooting-ai-llms-and-otel-with-jonah-kowall">Podcast</a></p></div></article>
   </div>
   <!--activity-->
+</section>
+
+<section id="talks" class="bench" data-day="0.73" data-label="Night">
+  <div class="in head"><h2 id="talks-title">Talks and writing</h2><p>I write and speak about monitoring, tracing, and infrastructure as code, and this list goes back to 2012. If you'd like me at your event, <a href="/speaking">invite me to speak</a>.</p></div>
   <div class="in talks">
     <figure><a href="https://www.instagram.com/jkowall/p/DfsGmV7lbdk/"><img src="img/photo/booth-841.webp" width="841" height="841" loading="lazy" alt="The Jaeger booth at KubeCon, with traces on a big screen under the Jaeger sign."></a><figcaption>The Jaeger booth at KubeCon in Salt Lake City, November 2026</figcaption></figure>
     <div class="works">
-      <h3 id="talks-title">Talks and writing</h3>
       <form class="find" role="search" aria-labelledby="talks-title" hidden>
         <label for="talks-q">Search by title, place, or year</label>
         <input id="talks-q" type="search" autocomplete="off" enterkeyhint="search">
@@ -216,10 +220,10 @@
       <p>Before is my finished photo. After is what the tool made from it.</p>
       <p class="hint">Drag the line to compare.</p>
       <div class="picks" role="group" aria-label="Choose a photo">
-        <button aria-pressed="true" data-photo="boxfish" data-was="A yellow boxfish in hazy green water." data-now="The same boxfish after the tool, a deeper yellow with pink coral behind it."><img src="img/tool/boxfish-s.webp" width="96" height="96" alt="Yellow boxfish"></button>
-        <button aria-pressed="false" data-photo="frogfish" data-was="A frogfish's wide mouth, almost all green." data-now="The same frogfish after the tool, with pink, white and yellow skin."><img src="img/tool/frogfish-s.webp" width="96" height="96" alt="Frogfish"></button>
-        <button aria-pressed="false" data-photo="hawkfish" data-was="A longnose hawkfish with pale orange stripes over coral." data-now="The same hawkfish after the tool, with strong red stripes."><img src="img/tool/hawkfish-s.webp" width="96" height="96" alt="Longnose hawkfish"></button>
-        <button aria-pressed="false" data-photo="nudibranch" data-was="A striped white nudibranch with a green edge, on a dull red sponge." data-now="The same nudibranch after the tool, with a clean white body and an orange edge."><img src="img/tool/nudibranch-s.webp" width="96" height="96" alt="Nudibranch"></button>
+        <button aria-pressed="true" data-photo="boxfish" data-was="A yellow boxfish in hazy green water." data-now="The same boxfish after the tool, a deeper yellow with pink coral behind it."><img src="img/tool/boxfish-s.webp" width="96" height="96" loading="lazy" alt="Yellow boxfish"></button>
+        <button aria-pressed="false" data-photo="frogfish" data-was="A frogfish's wide mouth, almost all green." data-now="The same frogfish after the tool, with pink, white and yellow skin."><img src="img/tool/frogfish-s.webp" width="96" height="96" loading="lazy" alt="Frogfish"></button>
+        <button aria-pressed="false" data-photo="hawkfish" data-was="A longnose hawkfish with pale orange stripes over coral." data-now="The same hawkfish after the tool, with strong red stripes."><img src="img/tool/hawkfish-s.webp" width="96" height="96" loading="lazy" alt="Longnose hawkfish"></button>
+        <button aria-pressed="false" data-photo="nudibranch" data-was="A striped white nudibranch with a green edge, on a dull red sponge." data-now="The same nudibranch after the tool, with a clean white body and an orange edge."><img src="img/tool/nudibranch-s.webp" width="96" height="96" loading="lazy" alt="Nudibranch"></button>
       </div>
       <p class="small">The boxfish, frogfish and hawkfish use the tool's "vivid" setting, with no edits by hand. It can only estimate the red that was lost.</p>
     </div>
@@ -257,7 +261,7 @@
 <footer id="contact" data-day="1" data-label="Dawn">
   <div class="in">
     <h2><a href="mailto:jkowall@kowall.net">jkowall@kowall.net</a></h2>
-    <p class="links"><a href="https://github.com/jkowall">GitHub</a><a href="https://linkedin.com/in/jkowall">LinkedIn</a><a href="https://x.com/jkowall">X</a><a href="https://www.instagram.com/jkowall/">Instagram</a><a href="https://www.youtube.com/@jkowall">YouTube</a></p>
+    <p class="links"><a href="https://github.com/jkowall">GitHub</a><a href="https://linkedin.com/in/jkowall">LinkedIn</a><a href="https://x.com/jkowall">X</a><a href="https://www.instagram.com/jkowall/">Instagram</a><a href="https://www.youtube.com/@jkowall">YouTube</a><a href="/speaking">Invite me to speak</a></p>
     <p class="small">The reef, deck, tanks, logos, medals, and dock are computer rendered. The animals and places are my photos unless there's a credit. Earth imagery by NASA. The Jaeger, OpenSearch, and OpenTelemetry names and logos are trademarks of The Linux Foundation and LF Projects.</p>
   </div>
 </footer>

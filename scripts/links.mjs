@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const report = process.argv[2];
-const html = ["index.html", "404.html", "dives.html"]
+const html = ["index.html", "404.html", "speaking.html", "dives.html"]
   .map((f) => fs.readFileSync(path.join(import.meta.dirname, "../dist", f), "utf8"))
   .join("\n");
 const links = new Map();

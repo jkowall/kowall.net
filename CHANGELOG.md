@@ -4,6 +4,17 @@ What a visitor to the site would notice. The format follows [Keep a Changelog 1.
 
 ## [Unreleased]
 
+### Added
+
+- Talks and writing has its own section, with a link in the menu.
+- A page for event organizers at [kowall.net/speaking](https://kowall.net/speaking): topics, a full and a short bio to copy, and a photo to download.
+- Details that search engines can read about Jonah's job, projects, and profiles.
+
+### Changed
+
+- Phones and tablets held upright get their own picture of the reef, with the whole diver in view.
+- The first screen downloads about a quarter less on a phone.
+
 ## 2026-12-24
 
 The site went live at [kowall.net](https://kowall.net/).
