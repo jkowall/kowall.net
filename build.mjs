@@ -59,7 +59,7 @@ fs.writeFileSync("dist/index.html", withDives(page));
 fs.copyFileSync("src/404.html", "dist/404.html");
 
 // The content security policy allows inline scripts by their hash, so it always matches the page.
-const inline = [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(
+const inline = [...page.matchAll(/<script>([\s\S]*?)<\/script\b[^>]*>/gi)].map(
   ([, code]) => `'sha256-${createHash("sha256").update(code).digest("base64")}'`,
 );
 fs.writeFileSync("dist/_headers", read("public/_headers").replace("<script-hashes>", inline.join(" ")));

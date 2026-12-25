@@ -9,7 +9,13 @@ const html = ["index.html", "404.html"]
   .join("\n");
 const links = new Map();
 for (const [, address, words] of html.matchAll(/<a\b[^>]*\shref="(https:[^"]+)"[^>]*>([\s\S]*?)<\/a>/g))
-  links.set(address.replaceAll("&amp;", "&"), words.replace(/<[^>]*>/g, "").trim());
+  links.set(
+    address.replaceAll("&amp;", "&"),
+    words
+      .split(/<[^>]*>?/)
+      .join("")
+      .trim(),
+  );
 
 const DEAD = [404, 410];
 const headers = { "user-agent": "Mozilla/5.0 (compatible; link-check)", accept: "text/html,*/*" };
